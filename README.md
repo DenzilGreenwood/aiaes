@@ -48,24 +48,31 @@ This conceptual positioning is not a claim of complete coverage of the three fie
 
 ```mermaid
 flowchart TD
-    A[Purpose, identity and delegated authority] --> B[Policy evaluation and human oversight]
-    B --> C[Governance decision]
-    C -->|Approve| D[Pre-action authorization and evidence]
+    A("Purpose, identity and delegated authority") --> B("Policy evaluation and human oversight")
+    B --> C("Governance decision")
+    C -->|Approve| D("Pre-action authorization and evidence")
     C -->|Inspect or escalate| B
     C -->|Deny| F
-    D --> E[Protected execution and outcome recording]
-    E --> R[Independent outcome reconciliation]
-    B -.-> F[Evidence preservation and custody]
+    D --> E("Protected execution and outcome recording")
+    E --> R("Independent outcome reconciliation")
+    B -.-> F("Evidence preservation and custody")
     D -.-> F
     E -.-> F
     R --> F
-    F --> G[Portable audit evidence package]
-    G --> H[Independent verification]
-    H --> I[Assessment and conclusions with defined limitations]
+    F --> G("Portable audit evidence package")
+    G --> H("Independent verification")
+    H --> I("Assessment and conclusions with defined limitations")
 
+    classDef navy fill:#0b3a63,stroke:#1f6fa5,stroke-width:1.5px,color:#f4f8fb
+    classDef green fill:#154728,stroke:#2f855a,stroke-width:1.5px,color:#f0fff4
+    classDef slate fill:#1c354a,stroke:#527996,stroke-width:1.5px,color:#edf2f7
+    classDef purple fill:#2d1c42,stroke:#7c4da6,stroke-width:1.5px,color:#faf5ff
+
+    class A,B,C,R navy
     class D,E green
-    class F,G blue
+    class F,G slate
     class H,I purple
+
 ```
 
 This flow describes the protected-execution profile. Observation-only and lifecycle-provenance implementations can select applicable modules without claiming enforcement capabilities.
