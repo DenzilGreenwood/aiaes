@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
 Builds docs/specifications/spec-01.html .. spec-14.html,
 docs/specifications/review-status.html, and docs/downloads/aiaes-0.3-working-draft.md
