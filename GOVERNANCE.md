@@ -1,49 +1,46 @@
 # Governance — AIAES Working Draft
 
-This document describes how the **AIAES (AI Audit Evidence Standard)** public working-draft repository is stewarded during its collaborative review phase, how decisions are made, and how the project intends to evolve toward broader community or standards governance.
+This document describes the current stewardship of the **AIAES (AI Audit Evidence Standard)** proposal, how external feedback is reviewed, and how governance could evolve if independent participation grows.
 
 ## Project Status
 
-- **Current stage:** Working draft (`0.3`) and public collaboration portal.
-- **Not a ratified standard:** AIAES is a proposed technical specification, not a ratified standard, certification scheme, or accredited conformity-assessment program.
-- **Separation from originating systems:** Originating research comes from **Denzil James Greenwood / CognitiveInsight** (including CIAF, LCM, and AGEI). AIAES is explicitly structured to remain vendor-, model-, language-, and platform-neutral, distinct from any commercial product or single implementation.
+- **What AIAES is:** An independently initiated, vendor-neutral standards proposal (`Version 0.3 · Working draft`) seeking community review and participation.
+- **What AIAES is not:** AIAES is not a ratified standard, a certification scheme, or an accredited conformity-assessment program. It does not currently have an established contributor community or independent governing body.
+- **Vendor & framework neutrality:** Originating authorship belongs to **Denzil James Greenwood**. AIAES is explicitly structured so that **no organization is required to use any particular vendor's software, programming language, cloud infrastructure, or services to implement or conform to AIAES**.
 
 ## Roles
 
-### Maintainer / Originating Steward
+### Originating Author & Initial Project Steward
 - **Denzil James Greenwood** ([@DenzilGreenwood](https://github.com/DenzilGreenwood))
-- Responsible for repository stewardship, publication-gate clearance, licensing alignment, reviewing and merging pull requests, moderating community spaces, and coordinating security disclosures.
+- Responsible for initial repository stewardship, publication-gate clearance, accurate copyright and licensing maintenance, reviewing issues and pull requests, moderating repository discussions, and coordinating security disclosures.
 
-### Contributors
-- Anyone who submits issues, participates in GitHub Discussions, proposes crosswalk updates, challenges specification requirements, submits pull requests, or provides independent implementation feedback.
+### Independent Reviewers & Collaborators *(Sought)*
+- Independent security engineers, cryptographers, AI auditors, governance practitioners, legal/regulatory researchers, and implementers are invited to scrutinize the candidate specifications, trust boundaries, audit methodology, conformance criteria, and regulatory crosswalk.
+- No prior affiliation or commercial relationship is required to review, critique, or propose changes.
 
-### Domain Reviewers & Collaborators *(Invited)*
-- Independent security engineers, cryptographers, AI auditors, governance specialists, regulatory researchers, and implementers invited to scrutinize the architecture, threat model, conformance design, and crosswalk mappings.
-- Active, sustained reviewers may be invited to serve as module editors or co-maintainers as the working group formalizes.
+## Review & Decision-Making Process
 
-## Decision-Making Process
+During this independently initiated working-draft stage, proposals and critiques are handled transparently on GitHub:
 
-During the working-draft phase, AIAES uses a transparent **rough-consensus and maintainer-stewarded** process:
-
-1. **Proposal / Critique:** Raised via [GitHub Issues](https://github.com/DenzilGreenwood/aiaes/issues) or [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions).
-2. **Public Review:** Community members evaluate technical soundness, threat boundaries, auditor usability, neutrality, and honest maturity framing.
-3. **Pull Request & Validation:** Proposed changes to repository content, crosswalk mappings, or website code are submitted via PR, pass automated integrity checks, and are reviewed against the principles in [CONTRIBUTING.md](CONTRIBUTING.md).
-4. **Resolution:** Substantive changes are merged once review feedback is addressed and neutrality/scope checks are satisfied. Open disagreements or deferred scope items are documented explicitly rather than hidden.
+1. **Proposal or Critique:** Raised via [GitHub Issues](https://github.com/DenzilGreenwood/aiaes/issues) or [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions).
+2. **Public Evaluation:** Feedback is evaluated against technical soundness, threat-model clarity, auditor usability, vendor neutrality, and honest maturity boundaries.
+3. **Pull Request & Validation:** Proposed updates to documentation, crosswalk mappings, or website code are submitted via PR, checked by automated integrity validation, and reviewed by the project steward.
+4. **Transparent Resolution:** Substantive changes are merged once review criteria are met; unresolved trade-offs or deferred items are recorded openly.
 
 ## Publication Gate & Release Scope
 
-Certain materials referenced by the broader working-draft architecture—including the full normative draft texts (`SPEC-01`–`SPEC-14`), charter, formal threat model, conformance test vectors, and reference verification scripts—remain in a private working baseline while publication clearance, naming, and rights review are finalized.
+Certain materials—including the full normative draft texts (`SPEC-01`–`SPEC-14`), formal threat model, conformance test vectors, and any newly authored neutral reference code—remain outside this public repository while publication clearance and rights review are finalized.
 
-As outlined in [LICENSE](LICENSE):
+As documented in [LICENSE](LICENSE):
 - Website content and diagrams in this repository are published under **CC BY 4.0**.
 - Website HTML, CSS, and JavaScript in this repository are published under **Apache 2.0**.
 - Full AIAES specification documents are slated for **CC BY 4.0** subject to publication clearance.
-- Newly authored reference implementation and conformance tests are slated for **Apache 2.0** subject to rights review.
-- Original CIAF, LCM, and AGEI software and CognitiveInsight commercial products retain their existing licenses separately.
+- Newly authored neutral reference implementation and conformance tests are slated for **Apache 2.0** subject to rights review.
+- Independent or third-party implementations retain their own licenses and live in separate repositories.
 
-## Path Toward Open Community or Standards Governance
+## Path Toward Shared Governance
 
-If sufficient independent interest and multi-party implementation emerge, the project intends to evaluate transitioning stewardship to a multi-stakeholder working group, neutral open foundation, or formal standards development organization (SDO) pathway. Governance updates will be proposed publicly via GitHub Discussions before adoption.
+If sustained independent review and multi-party implementations emerge, stewardship can transition to a multi-stakeholder working group, neutral open foundation, or formal standards development organization (SDO) pathway. Any future governance structure will be proposed publicly in GitHub Discussions before adoption.
 
 ## Related Documents
 

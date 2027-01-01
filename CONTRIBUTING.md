@@ -1,42 +1,42 @@
 # Contributing to AIAES
 
-Thank you for your interest in collaborating on **AIAES — AI Audit Evidence Standard**.
+Thank you for your interest in reviewing and collaborating on **AIAES — AI Audit Evidence Standard**.
 
-AIAES is an open, working-draft proposal for vendor-neutral AI audit evidence and independent verification. It was shared as a starting point for rigorous review, challenge, and collaborative refinement — not as a finished standard. Contributions from security engineers, auditors, AI governance practitioners, cryptographers, legal/compliance specialists, and independent implementers are warmly welcome.
+AIAES is an independently initiated, vendor-neutral standards proposal seeking community review and participation. It is published in working-draft form as a starting point for technical scrutiny, adversarial critique, and collaborative refinement — not as a finished standard. Perspectives from security engineers, auditors, AI governance practitioners, cryptographers, legal/compliance researchers, and independent implementers are warmly welcome.
 
-## Ways to Collaborate
+## Ways to Participate
 
-You do not need to write code to make a high-impact contribution:
+You do not need to write code to make a meaningful contribution:
 
-1. **Specification & Threat-Model Review**
-   Challenge assumptions, identify edge cases, flag ambiguities in authorization/oversight/custody boundaries, or suggest negative conformance test cases across `SPEC-01` through `SPEC-14`.
-2. **Auditor & Assessor Usability**
-   Evaluate whether proposed evidence packages, receipts, and bounded assurance claims actually serve independent auditors and verification workflows.
+1. **Specification & Trust-Boundary Review**
+   Challenge assumptions, identify ambiguities across `SPEC-01` through `SPEC-14`, scrutinize policy-versus-host execution boundaries, or propose negative conformance test cases.
+2. **Audit Methodology & Assessor Usability**
+   Evaluate whether proposed evidence structures, verification contracts, and bounded assurance claims work in real independent audit and assessment workflows.
 3. **Regulatory & Standards Crosswalk Refinement**
-   Improve mappings in [`regulatory-mappings/`](regulatory-mappings/), suggest additional frameworks, clarify applicability or remaining organizational responsibilities, and verify official public references.
-4. **Independent Prototyping & Interoperability Feedback**
-   Share lessons learned from building or testing independent implementations against the evidence concepts, serialization models, or OSCAL exchange targets.
+   Improve mappings in [`regulatory-mappings/`](regulatory-mappings/), suggest additional jurisdictions or frameworks, clarify applicability and remaining organizational responsibilities, and verify official public references.
+4. **Independent Conformance & Interoperability Feedback**
+   Share technical lessons learned from prototyping independent implementations in any programming language, serialization format, or infrastructure environment. (Implementation-specific codebases and test results belong in separate implementation repositories.)
 5. **Website & Documentation Improvements**
    Fix bugs, improve accessibility, clarify diagrams, or enhance the GitHub Pages explorer at <https://denzilgreenwood.github.io/aiaes/>.
 
-## Where to Start
+## Where to Engage
 
-- **Questions, ideas, and open-ended design threads:** [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions)
-- **Specification critique & proposals:** [Open a Specification Feedback issue](https://github.com/DenzilGreenwood/aiaes/issues/new?template=spec-feedback.yml)
+- **Questions, ideas, and open-ended standard conversations:** [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions)
+- **Specification & trust-boundary critique:** [Open a Specification Feedback issue](https://github.com/DenzilGreenwood/aiaes/issues/new?template=spec-feedback.yml)
 - **Regulatory crosswalk additions or corrections:** [Open a Crosswalk Update issue](https://github.com/DenzilGreenwood/aiaes/issues/new?template=crosswalk-update.yml)
 - **Website or documentation bugs:** [Open a Site/Docs issue](https://github.com/DenzilGreenwood/aiaes/issues/new?template=site-and-docs.yml)
-- **Sensitive security findings:** Follow [SECURITY.md](SECURITY.md) (do not disclose privately exploitable flaws in public issues).
+- **Sensitive security findings:** Follow [SECURITY.md](SECURITY.md) and report via [GitHub Private Vulnerability Reporting](https://github.com/DenzilGreenwood/aiaes/security/advisories/new).
 
 ## Editorial & Technical Principles
 
 All contributions should uphold AIAES's core integrity commitments:
 
-- **Vendor and language neutrality:** Keep specifications and proposals independent of any single model provider, programming language, storage engine, or commercial product.
-- **Bounded, honest claims:** Distinguish technical conformance from operational assurance and legal/regulatory compliance. Never claim certification, automatic compliance, or unverified test results.
+- **Strict vendor and framework neutrality:** Keep specifications, examples, and site content independent of any specific model provider, programming language, storage engine, or commercial product. No organization should be required to adopt a particular vendor's technology to conform to AIAES.
+- **Bounded, honest claims:** Distinguish technical conformance from operational assurance and legal/regulatory compliance. Never present working-draft proposals as ratified standards, certifications, or automatic legal compliance.
 - **Evidence integrity vs. completeness:** Be explicit about what cryptographic verification proves (integrity and declared origin) versus what requires separate operational or independent assessment (capture completeness, reviewer competence, effectiveness).
-- **Respect third-party copyrights and private boundaries:**
+- **Respect third-party copyrights and boundaries:**
   - Do **not** copy or paste paywalled or licensed standards text (such as full ISO/IEC clause text) into issues, crosswalk files, or pull requests. Keep ISO references topic-level based on public overviews unless properly licensed.
-  - Do **not** commit private baseline materials, credentials, secrets, or proprietary source code.
+  - Do **not** commit proprietary source code, vendor benchmarks, credentials, or private materials.
 
 ## Working with the Regulatory Crosswalk
 
@@ -50,7 +50,7 @@ When updating crosswalk entries:
 - Read [`regulatory-mappings/MAPPING_METHODOLOGY.md`](regulatory-mappings/MAPPING_METHODOLOGY.md) first.
 - Keep `CONTROL_CROSSWALK.json`, `CONTROL_CROSSWALK.csv`, and the crosswalk rows in `docs/index.html` consistent.
 - Always include an official, publicly accessible `source_url`, accurate `applicability`, and explicit `remaining_responsibility`.
-- Automated repository checks run on pull requests to verify JSON syntax, CSV/JSON alignment, and relative Markdown links.
+- Automated repository checks run on pull requests to verify JSON syntax, CSV/JSON alignment, embedded HTML row count, and relative Markdown links.
 
 ## Pull Request Workflow
 
@@ -68,6 +68,6 @@ By contributing to this repository, you agree to license your contributions acco
 
 Please ensure you have the right to contribute the material you submit.
 
-## Community Expectations
+## Participation Expectations
 
-All contributors and reviewers are expected to follow our [Code of Conduct](CODE_OF_CONDUCT.md) and review [GOVERNANCE.md](GOVERNANCE.md) to understand how proposals are evaluated and merged.
+All participants are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md) and review [GOVERNANCE.md](GOVERNANCE.md) to understand how feedback and pull requests are evaluated.

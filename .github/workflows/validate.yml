@@ -31,6 +31,7 @@ jobs:
           # 1. Verify GitHub Pages core files
           for required in [
               "docs/index.html",
+              "docs/favicon.ico",
               "docs/.nojekyll",
               "docs/assets/aiaes-positioning.svg",
               "README.md",
