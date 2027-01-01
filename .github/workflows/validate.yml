@@ -16,35 +16,87 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate crosswalk data, GitHub Pages files, and relative Markdown links
+      - name: Validate specification library, SHA-256 sums, crosswalk sync, and relative Markdown links
         run: |
           python3 - <<'PY'
           import csv
+          import hashlib
           import json
           import pathlib
           import re
           import sys
+          from collections import Counter
 
           root = pathlib.Path(".")
           errors = []
 
-          # 1. Verify GitHub Pages core files
-          for required in [
+          # 1. Verify required core and GitHub Pages files
+          required_files = [
               "docs/index.html",
               "docs/favicon.ico",
               "docs/.nojekyll",
               "docs/assets/aiaes-positioning.svg",
+              "docs/assets/spec-page.css",
+              "docs/specifications/review-status.html",
+              "docs/downloads/aiaes-0.3-working-draft.md",
+              "specifications/README.md",
+              "specifications/REVIEW_STATUS.md",
+              "specifications/REQUIREMENTS.csv",
+              "specifications/SHA256SUMS.txt",
               "README.md",
               "SECURITY.md",
               "CONTRIBUTING.md",
               "CODE_OF_CONDUCT.md",
               "GOVERNANCE.md",
               "LICENSE",
-          ]:
+          ]
+          for i in range(1, 15):
+              required_files.append(f"specifications/SPEC-{i:02d}.md")
+              required_files.append(f"docs/specifications/spec-{i:02d}.html")
+
+          for required in required_files:
               if not (root / required).exists():
                   errors.append(f"Missing required file: {required}")
 
-          # 2. Validate CONTROL_CROSSWALK.json and CONTROL_CROSSWALK.csv synchronization
+          # 2. Verify SHA256SUMS.txt for specifications/
+          sums_path = root / "specifications/SHA256SUMS.txt"
+          if sums_path.exists():
+              for line in sums_path.read_text(encoding="utf-8").splitlines():
+                  line = line.strip()
+                  if not line:
+                      continue
+                  expected_hash, fname = line.split(None, 1)
+                  target_file = root / "specifications" / fname.strip()
+                  if not target_file.exists():
+                      errors.append(f"SHA256SUMS target missing: specifications/{fname}")
+                      continue
+                  actual_hash = hashlib.sha256(target_file.read_bytes()).hexdigest()
+                  if actual_hash != expected_hash.lower():
+                      errors.append(
+                          f"SHA256 mismatch for specifications/{fname}: "
+                          f"expected {expected_hash}, got {actual_hash}"
+                      )
+
+          # 3. Verify REQUIREMENTS.csv counts and generated spec HTML coverage
+          req_csv = root / "specifications/REQUIREMENTS.csv"
+          if req_csv.exists():
+              with req_csv.open("r", encoding="utf-8", newline="") as f:
+                  req_rows = list(csv.DictReader(f))
+              if len(req_rows) != 166:
+                  errors.append(f"Expected 166 requirements in REQUIREMENTS.csv, found {len(req_rows)}")
+              per_spec = Counter(r["specification_id"] for r in req_rows)
+              for i in range(1, 15):
+                  sid = f"SPEC-{i:02d}"
+                  html_file = root / f"docs/specifications/spec-{i:02d}.html"
+                  if html_file.exists():
+                      spec_html = html_file.read_text(encoding="utf-8")
+                      cards = re.findall(r'class="req-card"', spec_html)
+                      if len(cards) != per_spec[sid]:
+                          errors.append(
+                              f"{html_file} has {len(cards)} req-card items, expected {per_spec[sid]}"
+                          )
+
+          # 4. Validate CONTROL_CROSSWALK.json and CONTROL_CROSSWALK.csv synchronization
           json_path = root / "regulatory-mappings/CONTROL_CROSSWALK.json"
           csv_path = root / "regulatory-mappings/CONTROL_CROSSWALK.csv"
           html_path = root / "docs/index.html"
@@ -74,7 +126,6 @@ jobs:
           if json_ids != csv_ids:
               errors.append(f"Crosswalk ID mismatch between JSON ({json_ids}) and CSV ({csv_ids})")
 
-          # 3. Verify embedded crosswalk snapshot in docs/index.html matches mapping count
           html = html_path.read_text(encoding="utf-8")
           html_map_rows = re.findall(r'<details class="map-row"', html)
           if len(html_map_rows) != len(mappings):
@@ -83,9 +134,11 @@ jobs:
                   f"expected {len(mappings)} to match CONTROL_CROSSWALK.json"
               )
 
-          # 4. Check all relative Markdown links resolve to existing files
+          # 5. Check all relative Markdown links resolve to existing files
           link_re = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
           for md_file in root.rglob("*.md"):
+              if "docs/downloads/" in md_file.as_posix():
+                  continue
               text = md_file.read_text(encoding="utf-8")
               in_fence = False
               for line_no, line in enumerate(text.splitlines(), 1):
@@ -116,5 +169,8 @@ jobs:
                   print(f"  - {err}", file=sys.stderr)
               sys.exit(1)
 
-          print(f"OK: {len(mappings)} crosswalk mappings synced and all relative Markdown links verified.")
+          print(
+              f"OK: 14 spec pages (166 criteria), SHA256SUMS, {len(mappings)} crosswalk rows, "
+              f"and all relative Markdown links verified."
+          )
           PY

@@ -1,0 +1,2 @@
+# Preserve exact raw bytes for SHA256SUMS-verified specification files across all platforms
+specifications/* -text

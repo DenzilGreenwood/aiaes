@@ -13,7 +13,9 @@ Looking to ask a question, share feedback, or participate in conversations aroun
 
 ## Quick Links
 
-- **Interactive Specification & Crosswalk Explorer:** <https://denzilgreenwood.github.io/aiaes/>
+- **Public Specification Library:** <https://denzilgreenwood.github.io/aiaes/>
+- **Specification Markdown Source & Open Questions:** [specifications/README.md](specifications/README.md) · [REVIEW_STATUS.md](specifications/REVIEW_STATUS.md) · [REQUIREMENTS.csv](specifications/REQUIREMENTS.csv)
+- **Complete Draft Download:** [aiaes-0.3-working-draft.md](https://denzilgreenwood.github.io/aiaes/downloads/aiaes-0.3-working-draft.md) · [SHA256SUMS.txt](specifications/SHA256SUMS.txt)
 - **Regulatory Crosswalk Data:** [JSON](regulatory-mappings/CONTROL_CROSSWALK.json) · [CSV](regulatory-mappings/CONTROL_CROSSWALK.csv) · [Methodology](regulatory-mappings/MAPPING_METHODOLOGY.md)
 - **How to Participate:** [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Governance & Stewardship:** [GOVERNANCE.md](GOVERNANCE.md)

@@ -9,7 +9,7 @@ AIAES is an independently initiated, vendor-neutral standards proposal seeking c
 You do not need to write code to make a meaningful contribution:
 
 1. **Specification & Trust-Boundary Review**
-   Challenge assumptions, identify ambiguities across `SPEC-01` through `SPEC-14`, scrutinize policy-versus-host execution boundaries, or propose negative conformance test cases.
+   Challenge assumptions, identify ambiguities across [`SPEC-01`](specifications/SPEC-01.md) through [`SPEC-14`](specifications/SPEC-14.md) (166 stable requirement IDs), scrutinize policy-versus-host execution boundaries, or propose negative conformance test cases. Reference specific requirement IDs (e.g., `AIAES-S01-R001`) and review [`specifications/REVIEW_STATUS.md`](specifications/REVIEW_STATUS.md) for open design items.
 2. **Audit Methodology & Assessor Usability**
    Evaluate whether proposed evidence structures, verification contracts, and bounded assurance claims work in real independent audit and assessment workflows.
 3. **Regulatory & Standards Crosswalk Refinement**

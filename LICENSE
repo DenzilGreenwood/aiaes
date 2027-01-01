@@ -10,7 +10,7 @@ Because AIAES separates neutral specification prose, website code, future refere
 |---|---|---|
 | **AIAES website content and diagrams** (prose, documentation, crosswalk data, SVG diagrams) | **CC BY 4.0** (`CC-BY-4.0`) | Active for content published in this repository. See [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). |
 | **Website HTML, CSS, and JavaScript** (site markup, stylesheets, client-side scripts, repository validation scripts) | **Apache 2.0** (`Apache-2.0`) | Active for code published in this repository. See [LICENSE-APACHE](LICENSE-APACHE). |
-| **AIAES specification documents** (`SPEC-01` through `SPEC-14` full normative texts) | **CC BY 4.0** (`CC-BY-4.0`), subject to publication clearance | Not yet published in this repository; pending publication clearance. |
+| **AIAES specification documents** (`SPEC-01` through `SPEC-14` working drafts) | **CC BY 4.0** (`CC-BY-4.0`), subject to publication clearance | Published in `specifications/` as unratified working drafts for review; final release licensing follows publication and rights clearance. |
 | **Newly authored neutral reference implementation and conformance tests** | **Apache 2.0** (`Apache-2.0`), subject to rights review | Not yet published in this repository; pending rights review and scoping. |
 | **Prior, independent, or third-party software implementations** | **Retain their own existing licenses** | Not included in this repository. No software, infrastructure, or service from any particular vendor is required to conform to AIAES. |
 

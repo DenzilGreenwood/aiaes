@@ -6,11 +6,21 @@ This repository publishes the public-facing **AIAES — AI Audit Evidence Standa
 
 - **Repository:** <https://github.com/DenzilGreenwood/aiaes>
 - **Published GitHub Pages URL:** <https://denzilgreenwood.github.io/aiaes/>
-- **Site entry point:** [`docs/index.html`](docs/index.html) (with [`docs/favicon.ico`](docs/favicon.ico) and [`docs/.nojekyll`](docs/.nojekyll) to serve static files directly without Jekyll processing)
+- **Site entry point:** [`docs/index.html`](docs/index.html) (with [`docs/favicon.ico`](docs/favicon.ico), [`docs/assets/spec-page.css`](docs/assets/spec-page.css), [`docs/specifications/`](docs/specifications/spec-01.html), [`docs/downloads/aiaes-0.3-working-draft.md`](docs/downloads/aiaes-0.3-working-draft.md), and [`docs/.nojekyll`](docs/.nojekyll))
 
 ## Local preview
 
-Open [`docs/index.html`](docs/index.html) directly in a web browser. The page is self-contained and includes responsive layout, navigation, specification search/filter, trust boundaries and technical validation, governance layers, collaboration roadmap, and an interactive regulatory crosswalk. It requires no dependencies, build step, or external network requests.
+Open [`docs/index.html`](docs/index.html) directly in a web browser. All 14 specification pages (`docs/specifications/spec-01.html`–`spec-14.html`) and `docs/specifications/review-status.html` work directly over `file://` or GitHub Pages with no external network requests or build toolchains required.
+
+## Regenerating specification pages
+
+The version-controlled Markdown source of truth lives in [`specifications/`](specifications/README.md). After updating any specification Markdown, `REQUIREMENTS.csv`, `REVIEW_STATUS.md`, or `CONTROL_CROSSWALK.json`, regenerate the static HTML specification pages and compiled draft download with:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-spec-pages.ps1
+```
+
+If specification files in `specifications/` change, also update [`specifications/SHA256SUMS.txt`](specifications/SHA256SUMS.txt) so CI digest verification passes.
 
 ## GitHub Pages configuration
 

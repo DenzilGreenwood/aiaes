@@ -29,7 +29,7 @@ During this independently initiated working-draft stage, proposals and critiques
 
 ## Publication Gate & Release Scope
 
-Certain materials—including the full normative draft texts (`SPEC-01`–`SPEC-14`), formal threat model, conformance test vectors, and any newly authored neutral reference code—remain outside this public repository while publication clearance and rights review are finalized.
+This repository publishes the 14 candidate working-draft specification modules (`SPEC-01`–`SPEC-14`, 166 stable requirement IDs), open design and validation questions (`specifications/REVIEW_STATUS.md`), and machine-readable requirements register (`specifications/REQUIREMENTS.csv`) for public technical scrutiny. Exact wire schemas, portable conformance test vectors, newly authored neutral reference code, and final formal-release publication clearance remain pending.
 
 As documented in [LICENSE](LICENSE):
 - Website content and diagrams in this repository are published under **CC BY 4.0**.
