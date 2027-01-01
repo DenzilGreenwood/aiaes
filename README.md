@@ -138,7 +138,8 @@ These are informative candidate mappings, not demonstrated compliance or a certi
 
 ## Authorship, copyright, and licensing
 
-- **Originating author and initial project steward:** Denzil James Greenwood ([@DenzilGreenwood](https://github.com/DenzilGreenwood))
+- **Founding author and initial project steward:** James Greenwood (Denzil James Greenwood · [@DenzilGreenwood](https://github.com/DenzilGreenwood)) — *IAPP Certified AI Governance Professional (AIGP)*
+- **Contact:** contact@aiauditevidencestandard.org
 - **Copyright:** © 2026 Denzil James Greenwood
 
 AIAES is vendor- and framework-neutral: no organization is required to use any specific software, infrastructure, or service to implement or conform to the proposed specification.

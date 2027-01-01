@@ -9,7 +9,8 @@ Looking to ask a question, share feedback, or participate in conversations aroun
 | **Regulatory / standards crosswalk suggestions** | [Crosswalk Update issue form](https://github.com/DenzilGreenwood/aiaes/issues/new?template=crosswalk-update.yml) |
 | **Website, accessibility, or broken-link bugs** | [Site & Docs Bug issue form](https://github.com/DenzilGreenwood/aiaes/issues/new?template=site-and-docs.yml) |
 | **Security vulnerabilities or sensitive protocol flaws** | [GitHub Private Vulnerability Reporting](https://github.com/DenzilGreenwood/aiaes/security/advisories/new) (see [SECURITY.md](SECURITY.md)) |
-| **Code of Conduct concerns** | Private report via [GitHub](https://github.com/DenzilGreenwood/aiaes/security/advisories/new) (`[Code of Conduct]`) or [@DenzilGreenwood](https://github.com/DenzilGreenwood) (see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)) |
+| **Direct project stewardship & general inquiries** | Email **contact@aiauditevidencestandard.org** |
+| **Code of Conduct concerns** | Private report via [GitHub](https://github.com/DenzilGreenwood/aiaes/security/advisories/new) (`[Code of Conduct]`), **contact@aiauditevidencestandard.org**, or [@DenzilGreenwood](https://github.com/DenzilGreenwood) (see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)) |
 
 ## Quick Links
 

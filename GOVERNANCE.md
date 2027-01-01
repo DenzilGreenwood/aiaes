@@ -10,9 +10,11 @@ This document describes the current stewardship of the **AIAES (AI Audit Evidenc
 
 ## Roles
 
-### Originating Author & Initial Project Steward
-- **Denzil James Greenwood** ([@DenzilGreenwood](https://github.com/DenzilGreenwood))
+### Founding Author & Initial Project Steward
+- **James Greenwood** (Denzil James Greenwood · [@DenzilGreenwood](https://github.com/DenzilGreenwood)) — *IAPP Certified AI Governance Professional (AIGP)*
+- Independent AI governance researcher and infrastructure architect focused on AI accountability, cryptographic evidence, consequential-action governance, and independent auditability.
 - Responsible for initial repository stewardship, publication-gate clearance, accurate copyright and licensing maintenance, reviewing issues and pull requests, moderating repository discussions, and coordinating security disclosures.
+- **Contact:** contact@aiauditevidencestandard.org
 
 ### Independent Reviewers & Collaborators *(Sought)*
 - Independent security engineers, cryptographers, AI auditors, governance practitioners, legal/regulatory researchers, and implementers are invited to scrutinize the candidate specifications, trust boundaries, audit methodology, conformance criteria, and regulatory crosswalk.
