@@ -102,7 +102,7 @@ Every criterion carries a stable requirement ID (`AIAES-S01-R001` through `AIAES
 ### Specification library & technical data
 
 - [Public Specification Library (`aiauditevidencestandard.org`)](https://aiauditevidencestandard.org/) — common language overview, dedicated `SPEC-01`–`SPEC-14` pages, worked example, maturity breakdown, trust boundaries, and regulatory mapping.
-- [Common Terminology Register](TERMINOLOGY.md) ([searchable web glossary](https://aiauditevidencestandard.org/terminology.html) · [JSON](terminology/TERMINOLOGY.json)) — 65 controlled definitions, 7 fundamental questions, 4 standard governance decision outcomes, and plain-language wording guide.
+- [Shared Terminology Register](TERMINOLOGY.md) ([searchable web glossary](https://aiauditevidencestandard.org/terminology.html) · [JSON](terminology/TERMINOLOGY.json)) — 72 shared definitions classified by origin (`Established`, `Adapted`, `AIAES proposed`, `Technical`, `Jurisdiction-dependent`), 7 fundamental questions, 4 standard governance decision outcomes, and plain-language wording guide.
 - [Specification Directory Overview](specifications/README.md) · [Open Design Questions](specifications/REVIEW_STATUS.md) · [Requirements CSV](specifications/REQUIREMENTS.csv) · [SHA-256 Package Digests](specifications/SHA256SUMS.txt).
 - [Download Complete Working Draft (.md)](https://aiauditevidencestandard.org/downloads/aiaes-0.3-working-draft.md) · [Repository ZIP Archive](https://github.com/DenzilGreenwood/aiaes/archive/refs/heads/main.zip).
 - [Regulatory Crosswalk Methodology](regulatory-mappings/MAPPING_METHODOLOGY.md) · [JSON](regulatory-mappings/CONTROL_CROSSWALK.json) · [CSV](regulatory-mappings/CONTROL_CROSSWALK.csv).
@@ -145,12 +145,13 @@ AIAES follows a transparent contribution lifecycle: **Community feedback → Ope
 
 AIAES is vendor- and framework-neutral: no organization is required to use any specific software, infrastructure, or service to implement or conform to the proposed specification.
 
-| Component | License |
+| Component | Licensing status |
 |---|---|
-| AIAES website content and diagrams | [CC BY 4.0](LICENSE-CC-BY-4.0) |
-| Website HTML, CSS, and JavaScript | [Apache 2.0](LICENSE-APACHE) |
-| AIAES specification documents (working draft) | Review-draft permissions now; CC BY 4.0 upon formal publication clearance ([details](LICENSE#permitted-review-use-of-published-working-drafts)) |
-| Newly authored neutral reference implementation and conformance tests | Apache 2.0, subject to rights review |
-| Prior, independent, or third-party software implementations | Retain their own existing licenses |
+| Website content and diagrams | [CC BY 4.0](LICENSE-CC-BY-4.0) |
+| Website source code | [Apache 2.0](LICENSE-APACHE) |
+| Candidate specifications | [Working-draft review permissions apply](LICENSE#permitted-review-use-of-published-working-drafts) |
+| Future specification release | Intended CC BY 4.0, pending rights clearance |
+| Future neutral reference implementations | Intended Apache 2.0, pending rights review |
+| Independent or third-party implementations | Retain their own existing licenses |
 
 See [LICENSE](LICENSE) for full copyright, attribution, and licensing details. A public GitHub Pages site is not a substitute for formal standards recognition.

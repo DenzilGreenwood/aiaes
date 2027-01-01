@@ -36,11 +36,12 @@ During this independently initiated working-draft stage, all proposals and decis
 This repository publishes the 14 candidate working-draft specification modules (`SPEC-01`–`SPEC-14`, 166 stable requirement IDs), open design and validation questions (`specifications/REVIEW_STATUS.md`), and machine-readable requirements register (`specifications/REQUIREMENTS.csv`) for public technical scrutiny. Exact wire schemas, portable conformance test vectors, newly authored neutral reference code, and final formal-release publication clearance remain pending.
 
 As documented in [LICENSE](LICENSE):
-- Website content and diagrams in this repository are published under **CC BY 4.0**.
-- Website HTML, CSS, and JavaScript in this repository are published under **Apache 2.0**.
-- Full AIAES specification documents are slated for **CC BY 4.0** subject to publication clearance.
-- Newly authored neutral reference implementation and conformance tests are slated for **Apache 2.0** subject to rights review.
-- Independent or third-party implementations retain their own licenses and live in separate repositories.
+- **Website content and diagrams:** CC BY 4.0.
+- **Website source code:** Apache 2.0.
+- **Candidate specifications:** Working-draft review permissions apply.
+- **Future specification release:** Intended CC BY 4.0, pending rights clearance.
+- **Future neutral reference implementations:** Intended Apache 2.0, pending rights review.
+- **Independent or third-party implementations:** Retain their own existing licenses and live in separate repositories.
 
 ## Path Toward Shared Governance
 

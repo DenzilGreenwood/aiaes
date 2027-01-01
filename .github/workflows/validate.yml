@@ -159,10 +159,19 @@ jobs:
               terms = tdata.get("terms", [])
               if len(terms) < 50:
                   errors.append(f"Unexpectedly few terms in TERMINOLOGY.json: {len(terms)}")
+              valid_origins = {
+                  "Established",
+                  "Adapted",
+                  "AIAES proposed",
+                  "Technical",
+                  "Jurisdiction-dependent",
+              }
               for idx, t in enumerate(terms):
-                  for tf in ["id", "category", "term", "plain_definition", "technical_definition", "specs", "source", "alternatives", "not_equivalent"]:
+                  for tf in ["id", "category", "classification", "term", "plain_definition", "technical_definition", "specs", "source", "alternatives", "not_equivalent"]:
                       if tf not in t or not t[tf]:
                           errors.append(f"TERMINOLOGY.json term[{idx}] missing field: {tf}")
+                  if t.get("classification") not in valid_origins:
+                      errors.append(f"TERMINOLOGY.json term[{idx}] invalid classification: {t.get('classification')}")
               t_cards = re.findall(r'class="term-card"', term_html.read_text(encoding="utf-8"))
               if len(t_cards) != len(terms):
                   errors.append(f"docs/terminology.html has {len(t_cards)} term-card items, expected {len(terms)}")

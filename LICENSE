@@ -6,13 +6,14 @@ This repository publishes the **AIAES (AI Audit Evidence Standard)** working-dra
 
 Because AIAES separates neutral specification prose, website code, future reference and conformance tooling, and independent software implementations, different components are licensed distinctly:
 
-| Component | License | Status / Notes |
+| Component | Licensing status | Notes |
 |---|---|---|
-| **AIAES website content and diagrams** (prose, documentation, crosswalk data, SVG diagrams) | **CC BY 4.0** (`CC-BY-4.0`) | Active for content published in this repository. See [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). |
-| **Website HTML, CSS, and JavaScript** (site markup, stylesheets, client-side scripts, repository validation scripts) | **Apache 2.0** (`Apache-2.0`) | Active for code published in this repository. See [LICENSE-APACHE](LICENSE-APACHE). |
-| **AIAES specification documents** (`SPEC-01` through `SPEC-14` working drafts, `REQUIREMENTS.csv`, `REVIEW_STATUS.md`) | **Review-draft permissions now; CC BY 4.0 upon formal publication clearance** | Published in `specifications/` as unratified working drafts for public review. See [Permitted Review Use of Published Working Drafts](#permitted-review-use-of-published-working-drafts) below. |
-| **Newly authored neutral reference implementation and conformance tests** | **Apache 2.0** (`Apache-2.0`), subject to rights review | Not yet published in this repository; pending rights review and scoping. |
-| **Prior, independent, or third-party software implementations** | **Retain their own existing licenses** | Not included in this repository. No software, infrastructure, or service from any particular vendor is required to conform to AIAES. |
+| **Website content and diagrams** (prose, documentation, crosswalk data, SVG diagrams) | **CC BY 4.0** (`CC-BY-4.0`) | Active for website content published in this repository. See [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). |
+| **Website source code** (HTML, CSS, JavaScript, repository validation and build scripts) | **Apache 2.0** (`Apache-2.0`) | Active for source code published in this repository. See [LICENSE-APACHE](LICENSE-APACHE). |
+| **Candidate specifications** (`SPEC-01`–`SPEC-14`, `REQUIREMENTS.csv`, `REVIEW_STATUS.md`) | **Working-draft review permissions apply** | Published in `specifications/` as unratified working drafts for public review. See [Permitted Review Use of Published Working Drafts](#permitted-review-use-of-published-working-drafts) below. |
+| **Future specification release** (cleared normative specification documents) | **Intended CC BY 4.0, pending rights clearance** | Subject to final publication and rights review prior to formal release. |
+| **Future neutral reference implementations** (newly authored reference code and conformance tests) | **Intended Apache 2.0, pending rights review** | Not yet published in this repository; pending rights review and scoping. |
+| **Independent or third-party implementations** | **Retain their own existing licenses** | Not included in this repository. No software, infrastructure, or service from any particular vendor is required to conform to AIAES. |
 
 ## Permitted Review Use of Published Working Drafts
 

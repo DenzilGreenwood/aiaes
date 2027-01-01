@@ -52,6 +52,17 @@ function Module-Class([string]$mod) {
     return $mod.Trim().ToLowerInvariant()
 }
 
+function Orig-Class([string]$cls) {
+    switch ($cls) {
+        'Established'            { return 'orig-established' }
+        'Adapted'                { return 'orig-adapted' }
+        'AIAES proposed'         { return 'orig-proposed' }
+        'Technical'              { return 'orig-technical' }
+        'Jurisdiction-dependent' { return 'orig-jurisdiction' }
+        default                  { return 'orig-adapted' }
+    }
+}
+
 # 1. Load crosswalk JSON and terminology JSON
 $crosswalk = (Read-Utf8 (Join-Path $root 'regulatory-mappings\CONTROL_CROSSWALK.json')) | ConvertFrom-Json
 $terminology = (Read-Utf8 (Join-Path $root 'terminology\TERMINOLOGY.json')) | ConvertFrom-Json
@@ -312,7 +323,7 @@ $(Render-Header '..' 'specs')
 <section class="spec-hero"><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">AIAES</a><span aria-hidden="true">/</span><a href="../index.html#specifications">Specification library</a><span aria-hidden="true">/</span><span>$($s.Id)</span></nav><div class="hero-badges"><span class="hero-spec-id">$($s.Id)</span><span class="kind $($s.ModuleCls) on-dark">$(Enc $s.Module)</span><span class="draft">$(Enc $s.Version)</span></div><h1>$(Enc $s.Title)</h1><div class="spec-question-box"><strong>Question it helps address</strong><span>$(Enc $s.PlainQ)</span></div><p class="lead">$(Enc $s.Status). Contains $($s.Reqs.Count) reviewable candidate criteria with stable requirement IDs.</p><div class="actions"><a class="btn primary" href="#requirements">Browse $($s.Reqs.Count) criteria &darr;</a><a class="btn secondary" href="$ghMdUrl" target="_blank" rel="noopener noreferrer">View Markdown on GitHub &#8599;</a><a class="btn secondary" href="$issueUrl" target="_blank" rel="noopener noreferrer">Propose change &#8599;</a></div></div></section>
 <div class="meta-strip"><div class="wrap"><div class="meta-grid"><div class="meta-item"><small>Version</small><strong>$(Enc $s.Version)</strong></div><div class="meta-item"><small>Review status</small><strong>Working draft &middot; Not formally approved</strong></div><div class="meta-item"><small>Classification</small><strong>$(Enc $s.Module)</strong></div><div class="meta-item"><small>Criteria count</small><strong>$($s.Reqs.Count) stable requirement IDs</strong></div></div></div></div>
 <section class="section white" id="scope"><div class="wrap"><div class="eyebrow">Scope and purpose</div><h2>Scope and requirements</h2><div class="prose-card"><p>$(Enc $s.Scope)</p></div><div class="dep-grid"><div class="dep-panel"><h3>Dependencies on other specifications</h3>$depsHtml</div><div class="dep-panel"><h3>Referenced as dependency by</h3>$revDepsHtml</div></div>$relTermsHtml</div></section>
-<section class="section" id="requirements"><div class="wrap"><div class="eyebrow">Technical requirements</div><h2>Candidate requirements ($($s.Reqs.Count))</h2><p class="section-lead">The criteria below are working-draft proposals for technical review. Neither the text nor the presence of a criterion establishes conformance. Click any requirement ID for a direct permalink, or inspect definitions in the <a class="source-link" href="../terminology.html">AIAES Common Terminology Register</a>.</p><div class="chip-list" style="margin-bottom:16px">$statusBreakdownHtml</div><div class="req-controls"><div class="searchbox"><input id="req-query" type="search" placeholder="Filter by ID (e.g. $($s.Reqs[0].Id)) or keyword" aria-label="Search requirements in $($s.Id)"></div><select id="req-status" aria-label="Filter requirements by status"><option value="">All statuses ($($s.Reqs.Count))</option>$statusOptions</select></div><div class="result-line"><p id="req-results" class="results" aria-live="polite">Showing $($s.Reqs.Count) of $($s.Reqs.Count) criteria</p><button id="req-reset" class="clear-filters" type="button">Clear filters</button></div><div class="req-list">
+<section class="section" id="requirements"><div class="wrap"><div class="eyebrow">Technical requirements</div><h2>Candidate requirements ($($s.Reqs.Count))</h2><p class="section-lead">The criteria below are working-draft proposals for technical review. Neither the text nor the presence of a criterion establishes conformance. Click any requirement ID for a direct permalink, or inspect definitions in the <a class="source-link" href="../terminology.html">AIAES Shared Terminology Register</a>.</p><div class="chip-list" style="margin-bottom:16px">$statusBreakdownHtml</div><div class="req-controls"><div class="searchbox"><input id="req-query" type="search" placeholder="Filter by ID (e.g. $($s.Reqs[0].Id)) or keyword" aria-label="Search requirements in $($s.Id)"></div><select id="req-status" aria-label="Filter requirements by status"><option value="">All statuses ($($s.Reqs.Count))</option>$statusOptions</select></div><div class="result-line"><p id="req-results" class="results" aria-live="polite">Showing $($s.Reqs.Count) of $($s.Reqs.Count) criteria</p><button id="req-reset" class="clear-filters" type="button">Clear filters</button></div><div class="req-list">
 $reqCardsHtml
 </div><p id="req-empty" class="empty" hidden>No criteria match the current filter. Clear filters to view all $($s.Reqs.Count) criteria.</p></div></section>
 <section class="section white" id="conformance"><div class="wrap"><div class="eyebrow">Conformance boundaries</div><h2>Conformance and evidence boundary</h2><div class="prose-card"><p>$(Enc $s.Conformance)</p></div><div class="notice"><strong>Conclusions with defined limitations:</strong> Technical conformance is claim-specific and distinct from operational assurance, security certification, or legal compliance. Independent implementations in any programming language should publish scope-specific test reports in separate implementation repositories.</div></div></section>
@@ -380,9 +391,24 @@ $specOptionsHtml = ($specs | ForEach-Object {
     "<option value=`"$($_.Id)`">$($_.Id) — $(Enc $_.Title)</option>"
 }) -join ''
 
+$origOptionsHtml = ($terminology.definition_classifications | ForEach-Object {
+    $oname = $_.name
+    $oCount = @($terminology.terms | Where-Object { $_.classification -eq $oname }).Count
+    "<option value=`"$(Enc $oname)`">$(Enc $oname) ($oCount)</option>"
+}) -join ''
+
+$origLegendHtml = ($terminology.definition_classifications | ForEach-Object {
+    "<tr><td><span class=`"orig-pill $($_.cls)`">$(Enc $_.name)</span></td><td>$(Enc $_.meaning)</td></tr>"
+}) -join "`n"
+
+$distinctionsHtml = ($terminology.distinctions_table | ForEach-Object {
+    "<tr><td><strong>$(Enc $_.term)</strong></td><td>$(Enc $_.establishes)</td><td>$(Enc $_.not_establishes)</td></tr>"
+}) -join "`n"
+
 $termCardsHtml = ($terminology.terms | ForEach-Object {
     $t = $_
     $catObj = $catById[$t.category]
+    $origCls = Orig-Class $t.classification
     $specList = ($t.specs -join ' ')
     $specChips = ($t.specs | ForEach-Object {
         $sp = $specById[$_]
@@ -390,10 +416,10 @@ $termCardsHtml = ($terminology.terms | ForEach-Object {
     }) -join ''
     $altsText = if ($t.alternatives.Count -gt 0) { ($t.alternatives -join '; ') } else { 'None listed' }
     $notEqText = if ($t.not_equivalent.Count -gt 0) { ($t.not_equivalent -join '; ') } else { 'None listed' }
-    $hay = ("$($t.term) $($catObj.name) $($t.plain_definition) $($t.technical_definition) $specList $altsText $notEqText $($t.source)").ToLowerInvariant()
+    $hay = ("$($t.term) $($catObj.name) $($t.classification) $($t.plain_definition) $($t.technical_definition) $specList $altsText $notEqText $($t.source)").ToLowerInvariant()
     $defIssue = "https://github.com/DenzilGreenwood/aiaes/issues/new?template=documentation-correction.yml&title=$(UrlEnc("[Terminology]: $($t.term)"))"
     @"
-<article id="term-$($t.id)" class="term-card" data-category="$($t.category)" data-specs="$specList" data-search="$(Enc $hay)"><div class="term-head"><a class="term-title" href="#term-$($t.id)" title="Permalink to $(Enc $t.term)">$(Enc $t.term)</a><span class="status-pill status-informative">$($catObj.code) &middot; $(Enc $catObj.name)</span></div><p class="term-plain">$(Enc $t.plain_definition)</p><div class="term-details"><div class="term-block"><strong>Technical precision</strong>$(Enc $t.technical_definition)</div><div class="term-block warn"><strong>Do not treat as equivalent</strong>$(Enc $notEqText)</div><div class="term-block"><strong>Alternative wording</strong>$(Enc $altsText)</div><div class="term-block"><strong>Source / reference</strong>$(Enc $t.source)</div></div><div class="term-foot"><div class="spec-chips">$specChips</div><span>$($terminology.version) &middot; <a class="req-link" href="$defIssue" target="_blank" rel="noopener noreferrer">Propose definition revision &#8599;</a></span></div></article>
+<article id="term-$($t.id)" class="term-card" data-category="$($t.category)" data-origin="$(Enc $t.classification)" data-specs="$specList" data-search="$(Enc $hay)"><div class="term-head"><a class="term-title" href="#term-$($t.id)" title="Permalink to $(Enc $t.term)">$(Enc $t.term)</a><div class="term-badges"><span class="orig-pill $origCls">$(Enc $t.classification)</span><span class="status-pill status-historical">$($catObj.code) &middot; $(Enc $catObj.name)</span></div></div><p class="term-plain">$(Enc $t.plain_definition)</p><div class="term-details"><div class="term-block"><strong>Technical precision</strong>$(Enc $t.technical_definition)</div><div class="term-block warn"><strong>Do not treat as equivalent</strong>$(Enc $notEqText)</div><div class="term-block"><strong>Alternative wording</strong>$(Enc $altsText)</div><div class="term-block"><strong>Source / reference</strong>$(Enc $t.source)</div></div><div class="term-foot"><div class="spec-chips">$specChips</div><span>$($terminology.version) &middot; <a class="req-link" href="$defIssue" target="_blank" rel="noopener noreferrer">Propose definition revision &#8599;</a></span></div></article>
 "@
 }) -join "`n"
 
@@ -410,7 +436,7 @@ $termCount = $terminology.terms.Count
 
 $terminologyHtml = @"
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="AIAES Common Terminology Register ($termCount controlled terms): plain-language and technical definitions shared across attorneys, auditors, governance officers and engineers."><link rel="icon" href="favicon.ico" sizes="any"><link rel="shortcut icon" href="favicon.ico"><link rel="canonical" href="https://aiauditevidencestandard.org/terminology.html"><meta property="og:site_name" content="AIAES — AI Audit Evidence Standard"><meta property="og:title" content="Common Language &amp; Terminology Register · AIAES"><meta property="og:description" content="$termCount controlled terms, 7 fundamental questions, and 4 standard governance decision outcomes for consistent AI audit communication across legal, audit, governance and engineering audiences."><meta property="og:type" content="article"><meta property="og:url" content="https://aiauditevidencestandard.org/terminology.html"><meta property="og:image" content="https://aiauditevidencestandard.org/assets/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AIAES — AI Audit Evidence Standard common terminology register"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Common Language &amp; Terminology Register · AIAES"><meta name="twitter:description" content="$termCount controlled terms and plain-language definitions for auditing artificial intelligence."><meta name="twitter:image" content="https://aiauditevidencestandard.org/assets/og-card.png"><link rel="stylesheet" href="assets/spec-page.css"><title>Common Language &amp; Terminology Register · AIAES</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="AIAES Shared Terminology Register ($termCount terms): plain-language and technical definitions with origin classifications shared across attorneys, auditors, governance officers and engineers."><link rel="icon" href="favicon.ico" sizes="any"><link rel="shortcut icon" href="favicon.ico"><link rel="canonical" href="https://aiauditevidencestandard.org/terminology.html"><meta property="og:site_name" content="AIAES — AI Audit Evidence Standard"><meta property="og:title" content="Common Language &amp; Shared Terminology Register · AIAES"><meta property="og:description" content="$termCount shared terms with origin classifications, 7 fundamental questions, and 4 standard governance decision outcomes for consistent AI audit communication."><meta property="og:type" content="article"><meta property="og:url" content="https://aiauditevidencestandard.org/terminology.html"><meta property="og:image" content="https://aiauditevidencestandard.org/assets/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AIAES — AI Audit Evidence Standard shared terminology register"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Common Language &amp; Shared Terminology Register · AIAES"><meta name="twitter:description" content="$termCount shared terms and plain-language definitions for auditing artificial intelligence."><meta name="twitter:image" content="https://aiauditevidencestandard.org/assets/og-card.png"><link rel="stylesheet" href="assets/spec-page.css"><title>Common Language &amp; Shared Terminology Register · AIAES</title></head>
 <body id="top">
 $(Render-Header '' 'terminology')
 <main id="main">
@@ -420,8 +446,12 @@ $q7Html
 </div></div></section>
 <section class="section" id="decisions"><div class="wrap"><div class="eyebrow">Standard governance outcomes</div><h2>Four governance decision outcomes</h2><p class="section-lead">Consistent definitions for the four policy evaluation outcomes referenced across SPEC-03, SPEC-04 and SPEC-05.</p><div class="decision-grid">
 $decHtml
-</div><div class="notice"><strong>Important distinction:</strong> These are governance decision outcomes. They should not be confused with execution outcomes or audit findings. Likewise, approval, authorization and execution are distinct events: a reviewer approving a payment request does not prove that the payment was authorized for dispatch or that it actually occurred.</div></div></section>
-<section class="section white" id="glossary"><div class="wrap"><div class="eyebrow">Controlled glossary</div><h2>AIAES common terminology register ($termCount terms)</h2><p class="section-lead">Filter by keyword, domain category or related specification. Each entry includes a plain-language definition, technical precision, related specifications, source reference, alternative wording and terms that must not be treated as equivalent.</p><div class="notice amber"><strong>Working-definition notice:</strong> $(Enc $terminology.notice) A valid digital signature or cryptographic commitment does not independently prove that recorded information is true, complete or legally admissible.</div><div class="term-controls"><div class="searchbox"><input id="term-query" type="search" placeholder="Search term, definition, synonym or non-equivalent term" aria-label="Search AIAES terminology"></div><select id="term-cat" aria-label="Filter terminology by category"><option value="">All 5 categories ($termCount)</option>$catOptionsHtml</select><select id="term-spec" aria-label="Filter terminology by specification"><option value="">All 14 specifications</option>$specOptionsHtml</select></div><div class="result-line"><p id="term-results" class="results" aria-live="polite">Showing $termCount of $termCount terms</p><button id="term-reset" class="clear-filters" type="button">Clear filters</button></div><div class="term-list">
+</div><div class="notice"><strong>Important distinction:</strong> These are governance decision outcomes. They should not be confused with execution outcomes or audit findings. Likewise, approval, authorization and execution are distinct events: a reviewer approving a payment request does not prove that the payment was authorized for dispatch or that it actually occurred.</div><h3 style="margin:28px 0 8px;font-size:20px;letter-spacing:-.02em">What key terms establish — and what they do not establish</h3><p class="section-lead" style="margin-bottom:14px">Many disagreements in AI governance arise when terms are treated as interchangeable. AIAES preserves these distinctions explicitly:</p><div class="table-wrap"><table class="spec-table"><thead><tr><th scope="col">Term</th><th scope="col">What it establishes</th><th scope="col">What it does not establish</th></tr></thead><tbody>
+$distinctionsHtml
+</tbody></table></div></div></section>
+<section class="section white" id="glossary"><div class="wrap"><div class="eyebrow">Shared terminology register</div><h2>AIAES shared terminology register ($termCount terms)</h2><p class="section-lead">Filter by keyword, domain category, definition origin classification or related specification. Classifying each definition by origin clarifies whether AIAES is citing established terminology, adapting it, or proposing a new working definition.</p><div class="table-wrap" style="margin-bottom:18px"><table class="spec-table"><thead><tr><th scope="col">Definition classification</th><th scope="col">Meaning</th></tr></thead><tbody>
+$origLegendHtml
+</tbody></table></div><div class="notice amber"><strong>Working-definition notice:</strong> $(Enc $terminology.notice) A valid digital signature or cryptographic commitment does not independently prove that recorded information is true, complete, sufficient or legally admissible.</div><div class="term-controls"><div class="searchbox"><input id="term-query" type="search" placeholder="Search term, definition, synonym or non-equivalent term" aria-label="Search AIAES terminology"></div><select id="term-cat" aria-label="Filter terminology by category"><option value="">All 5 categories ($termCount)</option>$catOptionsHtml</select><select id="term-orig" aria-label="Filter terminology by definition origin"><option value="">All 5 origins ($termCount)</option>$origOptionsHtml</select><select id="term-spec" aria-label="Filter terminology by specification"><option value="">All 14 specifications</option>$specOptionsHtml</select></div><div class="result-line"><p id="term-results" class="results" aria-live="polite">Showing $termCount of $termCount terms</p><button id="term-reset" class="clear-filters" type="button">Clear filters</button></div><div class="term-list">
 $termCardsHtml
 </div><p id="term-empty" class="empty" hidden>No terms match the current filter. Clear filters to browse all $termCount terms.</p></div></section>
 <section class="section" id="wording-guide"><div class="wrap"><div class="eyebrow">Editorial clarity</div><h2>Plain-language website wording guide</h2><p class="section-lead">To keep the public website accessible without diminishing technical precision inside the candidate specifications, AIAES pairs technical terms with plain-language website equivalents. Technical distinctions (such as freshness vs. expiration, hashes vs. commitments vs. signatures) remain preserved inside SPEC-01 through SPEC-14.</p><div class="table-wrap"><table class="spec-table"><thead><tr><th scope="col">Technical terminology</th><th scope="col">Preferred plain-language website wording</th></tr></thead><tbody>
@@ -433,7 +463,7 @@ $respRowsHtml
 </main>
 $(Render-Footer '')
 <script>
-(function(){const q=document.getElementById('term-query'),cat=document.getElementById('term-cat'),sp=document.getElementById('term-spec'),cards=[...document.querySelectorAll('.term-card')],res=document.getElementById('term-results'),empty=document.getElementById('term-empty'),reset=document.getElementById('term-reset');function filter(){const terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;cards.forEach(c=>{const ok=(!cat.value||c.dataset.category===cat.value)&&(!sp.value||c.dataset.specs.split(' ').includes(sp.value))&&terms.every(t=>c.dataset.search.includes(t));c.hidden=!ok;if(ok)n++});res.textContent='Showing '+n+' of '+cards.length+' terms';empty.hidden=n!==0}q.addEventListener('input',filter);cat.addEventListener('change',filter);sp.addEventListener('change',filter);reset.addEventListener('click',()=>{q.value='';cat.value='';sp.value='';filter()});filter()})();
+(function(){const q=document.getElementById('term-query'),cat=document.getElementById('term-cat'),orig=document.getElementById('term-orig'),sp=document.getElementById('term-spec'),cards=[...document.querySelectorAll('.term-card')],res=document.getElementById('term-results'),empty=document.getElementById('term-empty'),reset=document.getElementById('term-reset');function filter(){const terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;cards.forEach(c=>{const ok=(!cat.value||c.dataset.category===cat.value)&&(!orig.value||c.dataset.origin===orig.value)&&(!sp.value||c.dataset.specs.split(' ').includes(sp.value))&&terms.every(t=>c.dataset.search.includes(t));c.hidden=!ok;if(ok)n++});res.textContent='Showing '+n+' of '+cards.length+' terms';empty.hidden=n!==0}q.addEventListener('input',filter);cat.addEventListener('change',filter);orig.addEventListener('change',filter);sp.addEventListener('change',filter);reset.addEventListener('click',()=>{q.value='';cat.value='';orig.value='';sp.value='';filter()});filter()})();
 </script>
 </body></html>
 "@
@@ -442,7 +472,7 @@ Write-Utf8 (Join-Path $root 'docs\terminology.html') $terminologyHtml
 
 # 8. Generate TERMINOLOGY.md at repository root
 $mdLines = @(
-    "# AIAES Common Terminology Register",
+    "# AIAES Shared Terminology Register",
     "",
     "**Version:** $($terminology.version) · **Review status:** $($terminology.review_status) · **Updated:** $($terminology.updated)",
     "",
@@ -450,17 +480,27 @@ $mdLines = @(
     "",
     "> **Working-definition notice:** $($terminology.notice)",
     "",
-    "## Change-control rule",
+    "## Definition origin classifications",
     "",
-    'Any proposed changes to definitions in this register must be reviewed through [GitHub Issues](https://github.com/DenzilGreenwood/aiaes/issues/new?template=documentation-correction.yml) or [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions), because changing a controlled definition can change how multiple candidate specifications (`SPEC-01`–`SPEC-14`) are interpreted. Edit [`terminology/TERMINOLOGY.json`](terminology/TERMINOLOGY.json) and regenerate `TERMINOLOGY.md` and `docs/terminology.html` via `scripts/build-spec-pages.ps1`.',
+    "Every entry in this register is classified by its origin so reviewers can distinguish established legal or audit concepts from AIAES working proposals:",
     "",
-    "## Seven fundamental questions (communication framework)",
-    "",
-    "These seven questions organize communication across attorneys, auditors, governance officers, and software engineers. They are proposed communication categories, not additional specifications.",
-    "",
-    "| # | Theme | Fundamental question | Focus |",
-    "|---|---|---|---|"
+    "| Classification | Meaning |",
+    "|---|---|"
 )
+foreach ($dc in $terminology.definition_classifications) {
+    $mdLines += "| **$($dc.name)** | $($dc.meaning) |"
+}
+$mdLines += ""
+$mdLines += "## Change-control rule"
+$mdLines += ""
+$mdLines += 'Any proposed changes to definitions in this register must be reviewed through [GitHub Issues](https://github.com/DenzilGreenwood/aiaes/issues/new?template=documentation-correction.yml) or [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions), because changing a shared definition can change how multiple candidate specifications (`SPEC-01`–`SPEC-14`) are interpreted. Edit [`terminology/TERMINOLOGY.json`](terminology/TERMINOLOGY.json) and regenerate `TERMINOLOGY.md` and `docs/terminology.html` via `scripts/build-spec-pages.ps1`.'
+$mdLines += ""
+$mdLines += "## Seven fundamental questions (communication framework)"
+$mdLines += ""
+$mdLines += "These seven questions organize communication across attorneys, auditors, governance officers, and software engineers. They are proposed communication categories, not additional specifications."
+$mdLines += ""
+$mdLines += "| # | Theme | Fundamental question | Focus |"
+$mdLines += "|---|---|---|---|"
 foreach ($q7 in $terminology.fundamental_questions) {
     $mdLines += "| $($q7.num) | **$($q7.topic)** | $($q7.question) | $($q7.scope) |"
 }
@@ -475,7 +515,15 @@ foreach ($d in $terminology.decision_outcomes) {
 $mdLines += ""
 $mdLines += "> These are governance decision outcomes. They should not be confused with execution outcomes or audit findings."
 $mdLines += ""
-$mdLines += "## Controlled glossary ($termCount terms)"
+$mdLines += "## What key terms establish vs. what they do not establish"
+$mdLines += ""
+$mdLines += "| Term | What it establishes | What it does not establish |"
+$mdLines += "|---|---|---|"
+foreach ($dt in $terminology.distinctions_table) {
+    $mdLines += "| **$($dt.term)** | $($dt.establishes) | $($dt.not_establishes) |"
+}
+$mdLines += ""
+$mdLines += "## Shared glossary ($termCount terms)"
 $mdLines += ""
 
 foreach ($cat in $terminology.categories) {
@@ -488,6 +536,7 @@ foreach ($cat in $terminology.categories) {
         $specLinks = ($t.specs | ForEach-Object { "[$_](specifications/$_.md)" }) -join ', '
         $mdLines += "#### $($t.term)"
         $mdLines += ""
+        $mdLines += "- **Origin classification:** $($t.classification)"
         $mdLines += "- **Plain-language definition:** $($t.plain_definition)"
         $mdLines += "- **Technical precision:** $($t.technical_definition)"
         $mdLines += "- **Related specifications:** $specLinks"
