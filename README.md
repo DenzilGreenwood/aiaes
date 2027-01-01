@@ -130,8 +130,8 @@ These are informative candidate mappings, not demonstrated compliance or a certi
 
 AIAES follows a transparent contribution lifecycle: **Community feedback → Open discussion → Formal issue or amendment proposal → Technical and community review → Proposed revision via pull request → Recorded decision and versioned draft** (see [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md)).
 
-- **Join the discussion:** Open conversations on scope, auditor workflows, standards overlap, and research in [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions).
-- **Review the specifications:** Read [`SPEC-01`](specifications/SPEC-01.md)–[`SPEC-14`](specifications/SPEC-14.md) or browse the [public specification library](https://aiauditevidencestandard.org/#specifications) and [open design questions](specifications/REVIEW_STATUS.md).
+- **Join the discussion:** Start with our five open review threads in [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions) — [Community Need (#2)](https://github.com/DenzilGreenwood/aiaes/discussions/2), [Standards Overlap (#3)](https://github.com/DenzilGreenwood/aiaes/discussions/3), [Auditor Perspectives (#4)](https://github.com/DenzilGreenwood/aiaes/discussions/4), [Technical Feasibility (#5)](https://github.com/DenzilGreenwood/aiaes/discussions/5), and [Collaboration (#6)](https://github.com/DenzilGreenwood/aiaes/discussions/6).
+- **Review the specifications:** Read [`SPEC-01`](specifications/SPEC-01.md)–[`SPEC-14`](specifications/SPEC-14.md), walk through the [worked financial-transaction example](https://aiauditevidencestandard.org/#example), or inspect the [open design questions](specifications/REVIEW_STATUS.md).
 - **Propose a change:** Submit a [Specification Amendment](https://github.com/DenzilGreenwood/aiaes/issues/new?template=specification-amendment.yml), [Missing Requirement](https://github.com/DenzilGreenwood/aiaes/issues/new?template=missing-requirement.yml), [Technical Concern](https://github.com/DenzilGreenwood/aiaes/issues/new?template=technical-concern.yml), [Regulatory Mapping Correction](https://github.com/DenzilGreenwood/aiaes/issues/new?template=regulatory-mapping.yml), or [Documentation Correction](https://github.com/DenzilGreenwood/aiaes/issues/new?template=documentation-correction.yml) issue.
 - **Contribute to independent validation:** Propose test vectors via [Conformance Proposal](https://github.com/DenzilGreenwood/aiaes/issues/new?template=conformance-proposal.yml), prototype independent implementations in separate repositories, or download the [complete working draft](https://aiauditevidencestandard.org/downloads/aiaes-0.3-working-draft.md).
 - **Contact the founding author:** Email **contact@aiauditevidencestandard.org** for direct stewardship inquiries, or use [GitHub Private Vulnerability Reporting](https://github.com/DenzilGreenwood/aiaes/security/advisories/new) for confidential security concerns (see [SECURITY.md](SECURITY.md)).
@@ -148,7 +148,7 @@ AIAES is vendor- and framework-neutral: no organization is required to use any s
 |---|---|
 | AIAES website content and diagrams | [CC BY 4.0](LICENSE-CC-BY-4.0) |
 | Website HTML, CSS, and JavaScript | [Apache 2.0](LICENSE-APACHE) |
-| AIAES specification documents (working draft) | CC BY 4.0, subject to publication clearance |
+| AIAES specification documents (working draft) | Review-draft permissions now; CC BY 4.0 upon formal publication clearance ([details](LICENSE#permitted-review-use-of-published-working-drafts)) |
 | Newly authored neutral reference implementation and conformance tests | Apache 2.0, subject to rights review |
 | Prior, independent, or third-party software implementations | Retain their own existing licenses |
 

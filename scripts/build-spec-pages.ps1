@@ -292,7 +292,7 @@ for ($idx = 0; $idx -lt $specs.Count; $idx++) {
 
     $pageHtml = @"
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="$($s.Id) — $(Enc $s.Title). AIAES 0.3 working draft candidate specification ($($s.Reqs.Count) criteria)."><link rel="icon" href="../favicon.ico" sizes="any"><link rel="shortcut icon" href="../favicon.ico"><link rel="canonical" href="https://aiauditevidencestandard.org/specifications/$($s.Slug).html"><link rel="stylesheet" href="../assets/spec-page.css"><title>$($s.Id) — $(Enc $s.Title) · AIAES</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="$($s.Id) — $(Enc $s.Title). AIAES 0.3 working draft candidate specification ($($s.Reqs.Count) criteria)."><link rel="icon" href="../favicon.ico" sizes="any"><link rel="shortcut icon" href="../favicon.ico"><link rel="canonical" href="https://aiauditevidencestandard.org/specifications/$($s.Slug).html"><meta property="og:site_name" content="AIAES — AI Audit Evidence Standard"><meta property="og:title" content="$($s.Id) — $(Enc $s.Title) · AIAES"><meta property="og:description" content="AIAES 0.3 working draft candidate specification ($($s.Reqs.Count) reviewable criteria, $($s.Module))."><meta property="og:type" content="article"><meta property="og:url" content="https://aiauditevidencestandard.org/specifications/$($s.Slug).html"><meta property="og:image" content="https://aiauditevidencestandard.org/assets/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AIAES — AI Audit Evidence Standard working draft specification library"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="$($s.Id) — $(Enc $s.Title) · AIAES"><meta name="twitter:description" content="AIAES 0.3 working draft candidate specification ($($s.Reqs.Count) reviewable criteria)."><meta name="twitter:image" content="https://aiauditevidencestandard.org/assets/og-card.png"><link rel="stylesheet" href="../assets/spec-page.css"><title>$($s.Id) — $(Enc $s.Title) · AIAES</title></head>
 <body id="top">
 $(Render-Header 'specs')
 <main id="main">
@@ -330,7 +330,7 @@ $gateItemsHtml = ($releaseGate | ForEach-Object { "<li>$(Enc $_)</li>" }) -join 
 
 $reviewHtml = @"
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="AIAES 0.3 working draft — Open design and validation questions and release gate across SPEC-01 through SPEC-14."><link rel="icon" href="../favicon.ico" sizes="any"><link rel="shortcut icon" href="../favicon.ico"><link rel="canonical" href="https://aiauditevidencestandard.org/specifications/review-status.html"><link rel="stylesheet" href="../assets/spec-page.css"><title>Open Design &amp; Validation Questions · AIAES</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="AIAES 0.3 working draft — Open design and validation questions and release gate across SPEC-01 through SPEC-14."><link rel="icon" href="../favicon.ico" sizes="any"><link rel="shortcut icon" href="../favicon.ico"><link rel="canonical" href="https://aiauditevidencestandard.org/specifications/review-status.html"><meta property="og:site_name" content="AIAES — AI Audit Evidence Standard"><meta property="og:title" content="Open Design &amp; Validation Questions · AIAES"><meta property="og:description" content="Unresolved technical contracts, registries, schemas, test vectors and release-gate prerequisites across SPEC-01 through SPEC-14."><meta property="og:type" content="article"><meta property="og:url" content="https://aiauditevidencestandard.org/specifications/review-status.html"><meta property="og:image" content="https://aiauditevidencestandard.org/assets/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AIAES — AI Audit Evidence Standard working draft specification library"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Open Design &amp; Validation Questions · AIAES"><meta name="twitter:description" content="Unresolved technical contracts and release-gate items across SPEC-01 through SPEC-14."><meta name="twitter:image" content="https://aiauditevidencestandard.org/assets/og-card.png"><link rel="stylesheet" href="../assets/spec-page.css"><title>Open Design &amp; Validation Questions · AIAES</title></head>
 <body id="top">
 $(Render-Header 'specs')
 <main id="main">
@@ -379,4 +379,21 @@ foreach ($s in $specs) {
 $bundleContent = ($bundleParts -join "`n") + "`n"
 Write-Utf8 (Join-Path $outDlDir 'aiaes-0.3-working-draft.md') $bundleContent
 
-Write-Output "Generated 14 spec HTML pages ($totalParsedReqs verified criteria), review-status.html, and docs/downloads/aiaes-0.3-working-draft.md ($($bundleContent.Length) chars)."
+# 8. Generate docs/sitemap.xml
+$today = '2026-12-31'
+$sitemapEntries = @(
+    "  <url><loc>https://aiauditevidencestandard.org/</loc><lastmod>$today</lastmod><priority>1.0</priority></url>",
+    "  <url><loc>https://aiauditevidencestandard.org/specifications/review-status.html</loc><lastmod>$today</lastmod><priority>0.8</priority></url>"
+)
+foreach ($s in $specs) {
+    $sitemapEntries += "  <url><loc>https://aiauditevidencestandard.org/specifications/$($s.Slug).html</loc><lastmod>$today</lastmod><priority>0.9</priority></url>"
+}
+$sitemapXml = @"
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+$($sitemapEntries -join "`n")
+</urlset>
+"@
+Write-Utf8 (Join-Path $root 'docs\sitemap.xml') ($sitemapXml + "`n")
+
+Write-Output "Generated 14 spec HTML pages ($totalParsedReqs verified criteria), review-status.html, sitemap.xml, and docs/downloads/aiaes-0.3-working-draft.md ($($bundleContent.Length) chars)."

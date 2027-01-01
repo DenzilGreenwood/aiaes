@@ -10,9 +10,19 @@ Because AIAES separates neutral specification prose, website code, future refere
 |---|---|---|
 | **AIAES website content and diagrams** (prose, documentation, crosswalk data, SVG diagrams) | **CC BY 4.0** (`CC-BY-4.0`) | Active for content published in this repository. See [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). |
 | **Website HTML, CSS, and JavaScript** (site markup, stylesheets, client-side scripts, repository validation scripts) | **Apache 2.0** (`Apache-2.0`) | Active for code published in this repository. See [LICENSE-APACHE](LICENSE-APACHE). |
-| **AIAES specification documents** (`SPEC-01` through `SPEC-14` working drafts) | **CC BY 4.0** (`CC-BY-4.0`), subject to publication clearance | Published in `specifications/` as unratified working drafts for review; final release licensing follows publication and rights clearance. |
+| **AIAES specification documents** (`SPEC-01` through `SPEC-14` working drafts, `REQUIREMENTS.csv`, `REVIEW_STATUS.md`) | **Review-draft permissions now; CC BY 4.0 upon formal publication clearance** | Published in `specifications/` as unratified working drafts for public review. See [Permitted Review Use of Published Working Drafts](#permitted-review-use-of-published-working-drafts) below. |
 | **Newly authored neutral reference implementation and conformance tests** | **Apache 2.0** (`Apache-2.0`), subject to rights review | Not yet published in this repository; pending rights review and scoping. |
 | **Prior, independent, or third-party software implementations** | **Retain their own existing licenses** | Not included in this repository. No software, infrastructure, or service from any particular vendor is required to conform to AIAES. |
+
+## Permitted Review Use of Published Working Drafts
+
+While formal CC BY 4.0 release licensing for the candidate specification documents (`specifications/SPEC-01.md`–`SPEC-14.md`, `REQUIREMENTS.csv`, `REVIEW_STATUS.md`) undergoes final publication and rights review, the copyright holder (**Denzil James Greenwood**) permits external reviewers and participants to:
+
+- **Read, evaluate, and cite** the published working drafts and stable requirement IDs (`AIAES-S01-R001`–`AIAES-S14-R008`) in public discussions, academic or industry reviews, and standards-overlap analyses.
+- **Submit feedback, critiques, and proposed amendments** via GitHub Discussions, GitHub Issues, and pull requests.
+- **Build private or non-production experimental prototypes** to test technical feasibility, schema design, and cross-language interoperability and report findings back to the project.
+
+Until final publication clearance is completed and recorded in this file, please do **not** redistribute modified copies of `specifications/SPEC-01.md`–`SPEC-14.md` as a ratified or derivative AIAES standard, and do not claim AIAES conformance or certification based on these working drafts.
 
 ## Scope of Rights Granted Here
 
