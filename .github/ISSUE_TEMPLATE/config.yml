@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: GitHub Discussions (Questions & Design Threads)
+    url: https://github.com/DenzilGreenwood/aiaes/discussions
+    about: Ask questions, discuss architecture and threat models, or explore collaboration ideas.
+  - name: Report a Security Vulnerability (Private)
+    url: https://github.com/DenzilGreenwood/aiaes/security/advisories/new
+    about: Privately disclose sensitive security findings or exploitable issues per SECURITY.md.
+  - name: Live AIAES Specification & Crosswalk Explorer
+    url: https://denzilgreenwood.github.io/aiaes/
+    about: Browse the interactive specification overview, governance layers, and regulatory crosswalk.

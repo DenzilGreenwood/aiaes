@@ -1,0 +1,31 @@
+# Licensing — AIAES (AI Audit Evidence Standard)
+
+This repository publishes the public-facing **AIAES (AI Audit Evidence Standard)** working-draft website, informative regulatory crosswalk, implementation review summary, and collaboration guidelines.
+
+Because AIAES separates neutral specification text, website code, future reference implementations, and originating research/commercial software, different components are licensed distinctly:
+
+| Component | License | Status / Notes |
+|---|---|---|
+| **AIAES website content and diagrams** (prose, documentation, crosswalk data, SVG diagrams) | **CC BY 4.0** (`CC-BY-4.0`) | Active for content published in this repository. See [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). |
+| **Website HTML, CSS, and JavaScript** (site markup, stylesheets, client-side scripts, repository validation scripts) | **Apache 2.0** (`Apache-2.0`) | Active for code published in this repository. See [LICENSE-APACHE](LICENSE-APACHE). |
+| **AIAES specification documents** (`SPEC-01` through `SPEC-14` full normative texts) | **CC BY 4.0** (`CC-BY-4.0`), subject to publication clearance | Not yet published in this repository; held in private working baseline pending publication clearance. |
+| **Newly authored reference implementation and conformance tests** | **Apache 2.0** (`Apache-2.0`), subject to rights review | Not yet published in this repository; pending rights review and scoping. |
+| **Original CIAF, LCM, and AGEI software** | **Retain existing licenses** | Not included in this repository. No new license grant is made here. |
+| **CognitiveInsight commercial products** | **Retain existing commercial licensing** | Not included in this repository. No license grant is made here. |
+
+## Scope of Rights Granted Here
+
+1. **Content & Diagrams in This Repository:** Unless explicitly noted otherwise (such as third-party trademarks, statutory names, or linked external standards), the documentation, diagrams (`docs/assets/`), narrative website content in `docs/index.html`, `IMPLEMENTATION_REVIEW.md`, and the informative crosswalk files in `regulatory-mappings/` are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**. See [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0).
+2. **Code in This Repository:** The HTML structure, CSS stylesheets, JavaScript code in `docs/index.html`, and repository automation scripts (such as `.github/workflows/`) are licensed under the **Apache License, Version 2.0**. See [LICENSE-APACHE](LICENSE-APACHE).
+3. **Attribution:** Originating research by **Denzil James Greenwood / CognitiveInsight**. When attributing content from this repository under CC BY 4.0, please credit the AIAES working draft and link to <https://github.com/DenzilGreenwood/aiaes>.
+4. **No Standards Endorsement or Certification Grant:** Neither CC BY 4.0 nor Apache 2.0 grants trademark rights, certification authority, or regulatory compliance claims. AIAES is a proposed working draft and is not a ratified standard.
+5. **External Standards and Regulations:** References to EU AI Act, GDPR, ISO/IEC 42001, ISO/IEC 42006, ISO/IEC 23894, NIST AI RMF 1.0, and NIST OSCAL are informative topic references only. Third-party standards remain subject to the copyright and licensing terms of their respective publishers.
+
+## Contributor Licensing
+
+By submitting a pull request, issue comment, or other contribution to this repository, you agree that:
+
+- Documentation, narrative content, crosswalk entries, and diagrams are contributed under **CC BY 4.0** (`CC-BY-4.0`).
+- HTML, CSS, JavaScript, scripts, and code are contributed under **Apache 2.0** (`Apache-2.0`).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for full contribution guidelines.

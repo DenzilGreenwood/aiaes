@@ -1,0 +1,55 @@
+name: Specification & Threat-Model Feedback
+description: Challenge requirements, flag ambiguities, or suggest improvements to SPEC-01 through SPEC-14.
+title: "[Spec]: "
+labels: ["specification", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for scrutinizing the AIAES working draft! For sensitive security vulnerabilities, please use [GitHub Private Vulnerability Reporting](https://github.com/DenzilGreenwood/aiaes/security/advisories/new) instead of a public issue.
+  - type: dropdown
+    id: spec
+    attributes:
+      label: Specification area
+      options:
+        - Cross-cutting / Architecture
+        - SPEC-01 · Cryptographic foundations
+        - SPEC-02 · Commitments & transparency proofs
+        - SPEC-03 · Canonical audit evidence models
+        - SPEC-04 · Identity, authority & oversight
+        - SPEC-05 · Consequential action authorization
+        - SPEC-06 · Independent reconciliation
+        - SPEC-07 · Independent verification & exchange
+        - SPEC-08 · Adaptive evidence materialization
+        - SPEC-09 · Dataset & model provenance
+        - SPEC-10 · Preservation, retention & privacy
+        - SPEC-11 · Assurance & verification claims
+        - SPEC-12 · Compliance interoperability
+        - SPEC-13 · Digital artifact provenance
+        - SPEC-14 · Conformance & testing
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feedback type
+      options:
+        - Ambiguity or gap in scope
+        - Adversarial / threat-model challenge
+        - Auditor usability & verification claim boundary
+        - Interoperability / implementation experience
+        - Conformance / negative test case idea
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Description & rationale
+      description: Explain the issue, scenario, or threat boundary clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested direction or remedy (optional)
+      description: Proposed wording, design trade-off, or test vector idea.

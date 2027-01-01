@@ -1,0 +1,119 @@
+name: Validate Repository Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate crosswalk data, GitHub Pages files, and relative Markdown links
+        run: |
+          python3 - <<'PY'
+          import csv
+          import json
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(".")
+          errors = []
+
+          # 1. Verify GitHub Pages core files
+          for required in [
+              "docs/index.html",
+              "docs/.nojekyll",
+              "docs/assets/aiaes-positioning.svg",
+              "README.md",
+              "SECURITY.md",
+              "CONTRIBUTING.md",
+              "CODE_OF_CONDUCT.md",
+              "GOVERNANCE.md",
+              "LICENSE",
+          ]:
+              if not (root / required).exists():
+                  errors.append(f"Missing required file: {required}")
+
+          # 2. Validate CONTROL_CROSSWALK.json and CONTROL_CROSSWALK.csv synchronization
+          json_path = root / "regulatory-mappings/CONTROL_CROSSWALK.json"
+          csv_path = root / "regulatory-mappings/CONTROL_CROSSWALK.csv"
+          html_path = root / "docs/index.html"
+
+          data = json.loads(json_path.read_text(encoding="utf-8"))
+          mappings = data.get("mappings", [])
+          if not mappings:
+              errors.append("CONTROL_CROSSWALK.json has no mappings")
+
+          required_fields = [
+              "id", "framework", "version", "reference", "layer", "specs",
+              "relationship", "applicability", "contribution", "evidence",
+              "remaining_responsibility", "source_url", "source_label",
+              "review_status", "mapping_date",
+          ]
+          json_ids = []
+          for idx, row in enumerate(mappings):
+              for field in required_fields:
+                  if field not in row or not row[field]:
+                      errors.append(f"JSON mapping[{idx}] missing/empty field: {field}")
+              json_ids.append(row.get("id"))
+
+          with csv_path.open("r", encoding="utf-8", newline="") as f:
+              csv_rows = list(csv.DictReader(f))
+          csv_ids = [r.get("id") for r in csv_rows]
+
+          if json_ids != csv_ids:
+              errors.append(f"Crosswalk ID mismatch between JSON ({json_ids}) and CSV ({csv_ids})")
+
+          # 3. Verify embedded crosswalk snapshot in docs/index.html matches mapping count
+          html = html_path.read_text(encoding="utf-8")
+          html_map_rows = re.findall(r'<details class="map-row"', html)
+          if len(html_map_rows) != len(mappings):
+              errors.append(
+                  f"docs/index.html has {len(html_map_rows)} map-row entries, "
+                  f"expected {len(mappings)} to match CONTROL_CROSSWALK.json"
+              )
+
+          # 4. Check all relative Markdown links resolve to existing files
+          link_re = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
+          for md_file in root.rglob("*.md"):
+              text = md_file.read_text(encoding="utf-8")
+              in_fence = False
+              for line_no, line in enumerate(text.splitlines(), 1):
+                  if line.strip().startswith("```"):
+                      in_fence = not in_fence
+                      continue
+                  if in_fence:
+                      continue
+                  for raw_target in link_re.findall(line):
+                      target = raw_target.strip().split()[0].strip("<>")
+                      if (
+                          not target
+                          or target.startswith(("http://", "https://", "mailto:", "#"))
+                      ):
+                          continue
+                      rel_part = target.split("#", 1)[0].split("?", 1)[0]
+                      if not rel_part:
+                          continue
+                      resolved = (md_file.parent / rel_part).resolve()
+                      if not resolved.exists():
+                          errors.append(
+                              f"Broken relative link in {md_file}:{line_no} -> {raw_target}"
+                          )
+
+          if errors:
+              print("Validation failed:", file=sys.stderr)
+              for err in errors:
+                  print(f"  - {err}", file=sys.stderr)
+              sys.exit(1)
+
+          print(f"OK: {len(mappings)} crosswalk mappings synced and all relative Markdown links verified.")
+          PY

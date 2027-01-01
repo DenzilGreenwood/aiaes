@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="venn-title venn-desc">
+  <title id="venn-title">AIAES at the intersection of AI governance, cybersecurity and digital evidence</title>
+  <desc id="venn-desc">Three overlapping circles. AI governance and cybersecurity overlap in authorization; AI governance and digital evidence overlap in accountability; cybersecurity and digital evidence overlap in execution integrity. AIAES is at the common intersection.</desc>
+  <circle cx="300" cy="166" r="151" fill="#e5edfb" fill-opacity=".88" stroke="#487cc0" stroke-width="2.2"/>
+  <circle cx="221" cy="286" r="151" fill="#d9f2e8" fill-opacity=".74" stroke="#278f76" stroke-width="2.2"/>
+  <circle cx="379" cy="286" r="151" fill="#eee4f8" fill-opacity=".73" stroke="#8865b4" stroke-width="2.2"/>
+  <g text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#132c3c">
+    <text x="300" y="65" font-size="20" font-weight="740">AI Governance</text>
+    <text x="300" y="89" font-size="14">Policy and oversight</text>
+    <text x="300" y="107" font-size="14">Risk and accountability</text>
+    <text x="156" y="323" font-size="19" font-weight="740">Cybersecurity</text>
+    <text x="156" y="346" font-size="13">Identity and access</text>
+    <text x="156" y="364" font-size="13">Runtime enforcement</text>
+    <text x="444" y="323" font-size="19" font-weight="740">Digital Evidence</text>
+    <text x="444" y="346" font-size="13">Cryptography</text>
+    <text x="444" y="364" font-size="13">Integrity and verification</text>
+    <text x="212" y="182" font-size="13.5" font-weight="660">Authorization</text>
+    <text x="388" y="182" font-size="13.5" font-weight="660">Accountability</text>
+    <text x="300" y="393" font-size="13.5" font-weight="660">Execution integrity</text>
+  </g>
+  <rect x="237" y="228" width="126" height="71" rx="9" fill="#102c40" stroke="#408e8e" stroke-width="2"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle" fill="#fff">
+    <text x="300" y="253" font-size="25" font-weight="760">AIAES</text>
+    <text x="300" y="273" font-size="12" font-weight="600">AI Audit Evidence</text>
+    <text x="300" y="287" font-size="12" font-weight="600">Standard</text>
+  </g>
+</svg>
