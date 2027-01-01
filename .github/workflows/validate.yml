@@ -33,6 +33,7 @@ jobs:
           # 1. Verify required core and GitHub Pages files
           required_files = [
               "docs/index.html",
+              "docs/terminology.html",
               "docs/CNAME",
               "docs/favicon.ico",
               "docs/robots.txt",
@@ -43,6 +44,8 @@ jobs:
               "docs/assets/spec-page.css",
               "docs/specifications/review-status.html",
               "docs/downloads/aiaes-0.3-working-draft.md",
+              "terminology/TERMINOLOGY.json",
+              "TERMINOLOGY.md",
               "specifications/README.md",
               "specifications/REVIEW_STATUS.md",
               "specifications/REQUIREMENTS.csv",
@@ -148,7 +151,23 @@ jobs:
                   f"expected {len(mappings)} to match CONTROL_CROSSWALK.json"
               )
 
-          # 5. Check all relative Markdown links resolve to existing files
+          # 5. Validate TERMINOLOGY.json and docs/terminology.html sync
+          term_json = root / "terminology/TERMINOLOGY.json"
+          term_html = root / "docs/terminology.html"
+          if term_json.exists() and term_html.exists():
+              tdata = json.loads(term_json.read_text(encoding="utf-8"))
+              terms = tdata.get("terms", [])
+              if len(terms) < 50:
+                  errors.append(f"Unexpectedly few terms in TERMINOLOGY.json: {len(terms)}")
+              for idx, t in enumerate(terms):
+                  for tf in ["id", "category", "term", "plain_definition", "technical_definition", "specs", "source", "alternatives", "not_equivalent"]:
+                      if tf not in t or not t[tf]:
+                          errors.append(f"TERMINOLOGY.json term[{idx}] missing field: {tf}")
+              t_cards = re.findall(r'class="term-card"', term_html.read_text(encoding="utf-8"))
+              if len(t_cards) != len(terms):
+                  errors.append(f"docs/terminology.html has {len(t_cards)} term-card items, expected {len(terms)}")
+
+          # 6. Check all relative Markdown links resolve to existing files
           link_re = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
           for md_file in root.rglob("*.md"):
               if "docs/downloads/" in md_file.as_posix():

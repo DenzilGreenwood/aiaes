@@ -12,9 +12,9 @@ This repository publishes the public-facing **AIAES — AI Audit Evidence Standa
 
 Open [`docs/index.html`](docs/index.html) directly in a web browser. All 14 specification pages (`docs/specifications/spec-01.html`–`spec-14.html`) and `docs/specifications/review-status.html` work directly over `file://` or GitHub Pages with no external network requests or build toolchains required.
 
-## Regenerating specification pages
+## Regenerating specification and terminology pages
 
-The version-controlled Markdown source of truth lives in [`specifications/`](specifications/README.md). After updating any specification Markdown, `REQUIREMENTS.csv`, `REVIEW_STATUS.md`, or `CONTROL_CROSSWALK.json`, regenerate the static HTML specification pages and compiled draft download with:
+The version-controlled Markdown and JSON sources of truth live in [`specifications/`](specifications/README.md) and [`terminology/TERMINOLOGY.json`](terminology/TERMINOLOGY.json). After updating any specification Markdown, `REQUIREMENTS.csv`, `REVIEW_STATUS.md`, `TERMINOLOGY.json`, or `CONTROL_CROSSWALK.json`, regenerate the static HTML pages, `TERMINOLOGY.md`, `docs/sitemap.xml`, and compiled draft download with:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-spec-pages.ps1

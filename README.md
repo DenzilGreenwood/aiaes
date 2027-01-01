@@ -8,7 +8,7 @@ AIAES proposes a technology-neutral way to establish evidence of what an AI syst
 
 > **Status:** Independently initiated working draft seeking external review and participation. AIAES is not a ratified standard, certification scheme, or accredited conformity-assessment program, and no independent governing body currently exists. Technical conformance does not establish legal or regulatory compliance.
 
-[Live Specification Library](https://aiauditevidencestandard.org/) · [Specification Index](#specification-index) · [Maturity](#specification-maturity) · [Regulatory Crosswalk](https://aiauditevidencestandard.org/#crosswalk) · [Open Questions](specifications/REVIEW_STATUS.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Live Specification Library](https://aiauditevidencestandard.org/) · [Common Terminology](TERMINOLOGY.md) ([web](https://aiauditevidencestandard.org/terminology.html)) · [Specification Index](#specification-index) · [Maturity](#specification-maturity) · [Regulatory Alignment](https://aiauditevidencestandard.org/#crosswalk) · [Open Questions](specifications/REVIEW_STATUS.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Why AIAES?
 
@@ -101,7 +101,8 @@ Every criterion carries a stable requirement ID (`AIAES-S01-R001` through `AIAES
 
 ### Specification library & technical data
 
-- [Public Specification Library (`aiauditevidencestandard.org`)](https://aiauditevidencestandard.org/) — interactive specification cards, dedicated `SPEC-01`–`SPEC-14` pages, maturity breakdown, trust boundaries, and regulatory crosswalk.
+- [Public Specification Library (`aiauditevidencestandard.org`)](https://aiauditevidencestandard.org/) — common language overview, dedicated `SPEC-01`–`SPEC-14` pages, worked example, maturity breakdown, trust boundaries, and regulatory mapping.
+- [Common Terminology Register](TERMINOLOGY.md) ([searchable web glossary](https://aiauditevidencestandard.org/terminology.html) · [JSON](terminology/TERMINOLOGY.json)) — 65 controlled definitions, 7 fundamental questions, 4 standard governance decision outcomes, and plain-language wording guide.
 - [Specification Directory Overview](specifications/README.md) · [Open Design Questions](specifications/REVIEW_STATUS.md) · [Requirements CSV](specifications/REQUIREMENTS.csv) · [SHA-256 Package Digests](specifications/SHA256SUMS.txt).
 - [Download Complete Working Draft (.md)](https://aiauditevidencestandard.org/downloads/aiaes-0.3-working-draft.md) · [Repository ZIP Archive](https://github.com/DenzilGreenwood/aiaes/archive/refs/heads/main.zip).
 - [Regulatory Crosswalk Methodology](regulatory-mappings/MAPPING_METHODOLOGY.md) · [JSON](regulatory-mappings/CONTROL_CROSSWALK.json) · [CSV](regulatory-mappings/CONTROL_CROSSWALK.csv).

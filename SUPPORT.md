@@ -19,6 +19,7 @@ Looking to join conversations, review requirements, or propose changes to **AIAE
 ## Quick Links
 
 - **Public Specification Library:** <https://aiauditevidencestandard.org/>
+- **Common Terminology Register:** [TERMINOLOGY.md](TERMINOLOGY.md) · [Searchable web glossary](https://aiauditevidencestandard.org/terminology.html) · [JSON](terminology/TERMINOLOGY.json)
 - **Specification Markdown Source & Open Questions:** [specifications/README.md](specifications/README.md) · [REVIEW_STATUS.md](specifications/REVIEW_STATUS.md) · [REQUIREMENTS.csv](specifications/REQUIREMENTS.csv)
 - **Complete Draft Download:** [aiaes-0.3-working-draft.md](https://aiauditevidencestandard.org/downloads/aiaes-0.3-working-draft.md) · [SHA256SUMS.txt](specifications/SHA256SUMS.txt)
 - **Regulatory Crosswalk Data:** [JSON](regulatory-mappings/CONTROL_CROSSWALK.json) · [CSV](regulatory-mappings/CONTROL_CROSSWALK.csv) · [Methodology](regulatory-mappings/MAPPING_METHODOLOGY.md)
