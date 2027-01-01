@@ -20,14 +20,16 @@ This document describes the current stewardship of the **AIAES (AI Audit Evidenc
 - Independent security engineers, cryptographers, AI auditors, governance practitioners, legal/regulatory researchers, and implementers are invited to scrutinize the candidate specifications, trust boundaries, audit methodology, conformance criteria, and regulatory crosswalk.
 - No prior affiliation or commercial relationship is required to review, critique, or propose changes.
 
-## Review & Decision-Making Process
+## Review & Contribution Process
 
-During this independently initiated working-draft stage, proposals and critiques are handled transparently on GitHub:
+During this independently initiated working-draft stage, all proposals and decisions follow a transparent six-stage workflow on GitHub:
 
-1. **Proposal or Critique:** Raised via [GitHub Issues](https://github.com/DenzilGreenwood/aiaes/issues) or [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions).
-2. **Public Evaluation:** Feedback is evaluated against technical soundness, threat-model clarity, auditor usability, vendor neutrality, and honest maturity boundaries.
-3. **Pull Request & Validation:** Proposed updates to documentation, crosswalk mappings, or website code are submitted via PR, checked by automated integrity validation, and reviewed by the project steward.
-4. **Transparent Resolution:** Substantive changes are merged once review criteria are met; unresolved trade-offs or deferred items are recorded openly.
+1. **Community feedback:** Initial observations, audit needs, or technical questions.
+2. **Open discussion:** Broad exploration of scope, design trade-offs, and standards alignment in [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions).
+3. **Formal issue or amendment proposal:** Actionable proposals filed using the structured [GitHub Issue templates](https://github.com/DenzilGreenwood/aiaes/issues/new/choose) citing affected specification modules and requirement IDs.
+4. **Technical and community review:** Public evaluation against technical soundness, threat boundaries, auditor usability, vendor neutrality, and honest maturity framing.
+5. **Proposed revision via pull request:** Concrete edits to specification prose, registers, crosswalk files, or site code submitted via PR and checked by automated integrity validation.
+6. **Recorded decision and versioned draft:** Accepted, deferred, or rejected rationale is recorded publicly on the issue/PR and summarized in [CHANGELOG.md](CHANGELOG.md).
 
 ## Publication Gate & Release Scope
 
@@ -50,5 +52,6 @@ If sustained independent review and multi-party implementations emerge, stewards
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [Security Policy](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)
 - [Licensing](LICENSE)
 - [Support](SUPPORT.md)

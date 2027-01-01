@@ -1,0 +1,43 @@
+name: Technical Concern
+description: Identify a security, cryptographic, trust-boundary, or architectural weakness in the proposal.
+title: "[Technical Concern]: "
+labels: ["technical-concern", "security-review", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Confidential security notice:** If this finding involves a sensitive vulnerability or exploitable security defect that requires private disclosure, **do not submit a public issue** — use [GitHub Private Vulnerability Reporting](https://github.com/DenzilGreenwood/aiaes/security/advisories/new) instead.
+        Use this template for public adversarial critique, threat-model gaps, cryptographic terminology issues, or architectural weaknesses in the working draft.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary concern area
+      options:
+        - Cryptographic foundations / canonicalization / signatures
+        - Trust boundary (policy evaluation vs. host enforcement)
+        - Concurrency, replay, or TOCTOU / atomicity
+        - Evidence completeness vs. integrity claims
+        - Privacy, retention, or legal-hold conflict
+        - Verification or supply-chain / key lifecycle
+        - Other architectural weakness
+    validations:
+      required: true
+  - type: input
+    id: references
+    attributes:
+      label: Affected specification module(s) or requirement ID(s)
+      placeholder: "e.g., SPEC-05, AIAES-S05-R004"
+    validations:
+      required: true
+  - type: textarea
+    id: analysis
+    attributes:
+      label: Threat scenario or architectural analysis
+      description: Explain the weakness, attack model, broken assumption, or edge case clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Recommended mitigation or specification constraint (optional)
+      description: Suggest stronger normative language, explicit threat-model bounds, or negative tests.

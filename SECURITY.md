@@ -43,7 +43,7 @@ Coordinated disclosure is practiced for confirmed findings. Once a reported issu
 
 Non-sensitive adversarial feedback, threat-model discussion, and specification hardening proposals are actively encouraged in public channels:
 
-- Open a [Specification Feedback issue](https://github.com/DenzilGreenwood/aiaes/issues/new?template=spec-feedback.yml) for concrete specification proposals, conformance edge cases, or gap reports.
+- Open a [Technical Concern issue](https://github.com/DenzilGreenwood/aiaes/issues/new?template=technical-concern.yml) or [Specification Amendment issue](https://github.com/DenzilGreenwood/aiaes/issues/new?template=specification-amendment.yml) for public architectural, cryptographic, or conformance critique.
 - Join [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions) for broader security architecture, trust boundaries, and assurance-claim discussions.
 
 ## Related Documents
@@ -51,4 +51,4 @@ Non-sensitive adversarial feedback, threat-model discussion, and specification h
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [Project Governance](GOVERNANCE.md)
 - [Licensing](LICENSE)
-- [Live AIAES Specification Overview](https://denzilgreenwood.github.io/aiaes/)
+- [Live AIAES Specification Library](https://aiauditevidencestandard.org/)

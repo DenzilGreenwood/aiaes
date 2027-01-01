@@ -8,7 +8,7 @@ AIAES proposes a technology-neutral way to establish evidence of what an AI syst
 
 > **Status:** Independently initiated working draft seeking external review and participation. AIAES is not a ratified standard, certification scheme, or accredited conformity-assessment program, and no independent governing body currently exists. Technical conformance does not establish legal or regulatory compliance.
 
-[Live Specification Library](https://denzilgreenwood.github.io/aiaes/) · [Specification Index](#specification-index) · [Maturity](#specification-maturity) · [Regulatory Crosswalk](https://denzilgreenwood.github.io/aiaes/#crosswalk) · [Open Questions](specifications/REVIEW_STATUS.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Live Specification Library](https://aiauditevidencestandard.org/) · [Specification Index](#specification-index) · [Maturity](#specification-maturity) · [Regulatory Crosswalk](https://aiauditevidencestandard.org/#crosswalk) · [Open Questions](specifications/REVIEW_STATUS.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Why AIAES?
 
@@ -29,7 +29,7 @@ AIAES defines technology-neutral requirements that **any qualifying implementati
 - **Independent verification** — offline audit-package verification, bounded assurance claims, and structured compliance exchange ([SPEC-07](specifications/SPEC-07.md), [SPEC-11](specifications/SPEC-11.md), [SPEC-12](specifications/SPEC-12.md)).
 - **Conformance and cross-language interoperability** — modular capability profiles, negative test vectors, and independent verification across distinct implementations ([SPEC-14](specifications/SPEC-14.md)).
 
-See [Trust Boundaries and Technical Validation](https://denzilgreenwood.github.io/aiaes/#validation) on the live site. Implementation-specific source code, benchmarks, and test reports are intentionally kept outside this specification portal in separate implementation repositories.
+See [Trust Boundaries and Technical Validation](https://aiauditevidencestandard.org/#validation) on the live site. Implementation-specific source code, benchmarks, and test reports are intentionally kept outside this specification portal in separate implementation repositories.
 
 ## Where AIAES fits
 
@@ -66,25 +66,25 @@ The website serves as the public-facing **specification library** while GitHub r
 
 | ID | Candidate specification | Classification | Criteria | Read / Source |
 |---|---|---|---:|---|
-| SPEC-01 | Cryptographic foundations and digital signatures | Core | 16 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-01.html) · [Markdown](specifications/SPEC-01.md) |
-| SPEC-02 | Evidence commitments and transparency proofs | Core | 15 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-02.html) · [Markdown](specifications/SPEC-02.md) |
-| SPEC-03 | Canonical AI audit evidence data models | Core | 18 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-03.html) · [Markdown](specifications/SPEC-03.md) |
-| SPEC-04 | Identity, authority, and human oversight | Enforcement | 10 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-04.html) · [Markdown](specifications/SPEC-04.md) |
-| SPEC-05 | Consequential action authorization and execution | Enforcement | 12 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-05.html) · [Markdown](specifications/SPEC-05.md) |
-| SPEC-06 | Independent execution reconciliation | Enforcement | 8 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-06.html) · [Markdown](specifications/SPEC-06.md) |
-| SPEC-07 | Independent verification and audit evidence exchange | Core | 8 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-07.html) · [Markdown](specifications/SPEC-07.md) |
-| SPEC-08 | Adaptive evidence collection and materialization | Extension | 18 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-08.html) · [Markdown](specifications/SPEC-08.md) |
-| SPEC-09 | Dataset and model lifecycle provenance | Lifecycle | 15 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-09.html) · [Markdown](specifications/SPEC-09.md) |
-| SPEC-10 | Evidence preservation, retention, and privacy | Core | 14 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-10.html) · [Markdown](specifications/SPEC-10.md) |
-| SPEC-11 | Assurance profiles and verification claims | Assurance | 7 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-11.html) · [Markdown](specifications/SPEC-11.md) |
-| SPEC-12 | Regulatory and compliance interoperability | Interoperability | 8 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-12.html) · [Markdown](specifications/SPEC-12.md) |
-| SPEC-13 | Digital artifact provenance | Extension | 9 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-13.html) · [Markdown](specifications/SPEC-13.md) |
-| SPEC-14 | Technical conformance and interoperability testing | Conformance | 8 | [Web](https://denzilgreenwood.github.io/aiaes/specifications/spec-14.html) · [Markdown](specifications/SPEC-14.md) |
-| **Total** | | | **166** | [Complete draft (.md)](https://denzilgreenwood.github.io/aiaes/downloads/aiaes-0.3-working-draft.md) · [CSV](specifications/REQUIREMENTS.csv) |
+| SPEC-01 | Cryptographic foundations and digital signatures | Core | 16 | [Web](https://aiauditevidencestandard.org/specifications/spec-01.html) · [Markdown](specifications/SPEC-01.md) |
+| SPEC-02 | Evidence commitments and transparency proofs | Core | 15 | [Web](https://aiauditevidencestandard.org/specifications/spec-02.html) · [Markdown](specifications/SPEC-02.md) |
+| SPEC-03 | Canonical AI audit evidence data models | Core | 18 | [Web](https://aiauditevidencestandard.org/specifications/spec-03.html) · [Markdown](specifications/SPEC-03.md) |
+| SPEC-04 | Identity, authority, and human oversight | Enforcement | 10 | [Web](https://aiauditevidencestandard.org/specifications/spec-04.html) · [Markdown](specifications/SPEC-04.md) |
+| SPEC-05 | Consequential action authorization and execution | Enforcement | 12 | [Web](https://aiauditevidencestandard.org/specifications/spec-05.html) · [Markdown](specifications/SPEC-05.md) |
+| SPEC-06 | Independent execution reconciliation | Enforcement | 8 | [Web](https://aiauditevidencestandard.org/specifications/spec-06.html) · [Markdown](specifications/SPEC-06.md) |
+| SPEC-07 | Independent verification and audit evidence exchange | Core | 8 | [Web](https://aiauditevidencestandard.org/specifications/spec-07.html) · [Markdown](specifications/SPEC-07.md) |
+| SPEC-08 | Adaptive evidence collection and materialization | Extension | 18 | [Web](https://aiauditevidencestandard.org/specifications/spec-08.html) · [Markdown](specifications/SPEC-08.md) |
+| SPEC-09 | Dataset and model lifecycle provenance | Lifecycle | 15 | [Web](https://aiauditevidencestandard.org/specifications/spec-09.html) · [Markdown](specifications/SPEC-09.md) |
+| SPEC-10 | Evidence preservation, retention, and privacy | Core | 14 | [Web](https://aiauditevidencestandard.org/specifications/spec-10.html) · [Markdown](specifications/SPEC-10.md) |
+| SPEC-11 | Assurance profiles and verification claims | Assurance | 7 | [Web](https://aiauditevidencestandard.org/specifications/spec-11.html) · [Markdown](specifications/SPEC-11.md) |
+| SPEC-12 | Regulatory and compliance interoperability | Interoperability | 8 | [Web](https://aiauditevidencestandard.org/specifications/spec-12.html) · [Markdown](specifications/SPEC-12.md) |
+| SPEC-13 | Digital artifact provenance | Extension | 9 | [Web](https://aiauditevidencestandard.org/specifications/spec-13.html) · [Markdown](specifications/SPEC-13.md) |
+| SPEC-14 | Technical conformance and interoperability testing | Conformance | 8 | [Web](https://aiauditevidencestandard.org/specifications/spec-14.html) · [Markdown](specifications/SPEC-14.md) |
+| **Total** | | | **166** | [Complete draft (.md)](https://aiauditevidencestandard.org/downloads/aiaes-0.3-working-draft.md) · [CSV](specifications/REQUIREMENTS.csv) |
 
 ## Specification maturity
 
-Every criterion carries a stable requirement ID (`AIAES-S01-R001` through `AIAES-S14-R008`) and explicit maturity classification. See [Open Design & Validation Questions](specifications/REVIEW_STATUS.md) ([web view](https://denzilgreenwood.github.io/aiaes/specifications/review-status.html)) for unresolved contracts and release-gate prerequisites.
+Every criterion carries a stable requirement ID (`AIAES-S01-R001` through `AIAES-S14-R008`) and explicit maturity classification. See [Open Design & Validation Questions](specifications/REVIEW_STATUS.md) ([web view](https://aiauditevidencestandard.org/specifications/review-status.html)) for unresolved contracts and release-gate prerequisites.
 
 | Classification | Criteria |
 |---|---:|
@@ -101,26 +101,26 @@ Every criterion carries a stable requirement ID (`AIAES-S01-R001` through `AIAES
 
 ### Specification library & technical data
 
-- [Public Specification Library (GitHub Pages)](https://denzilgreenwood.github.io/aiaes/) — interactive specification cards, dedicated `SPEC-01`–`SPEC-14` pages, maturity breakdown, trust boundaries, and regulatory crosswalk.
+- [Public Specification Library (`aiauditevidencestandard.org`)](https://aiauditevidencestandard.org/) — interactive specification cards, dedicated `SPEC-01`–`SPEC-14` pages, maturity breakdown, trust boundaries, and regulatory crosswalk.
 - [Specification Directory Overview](specifications/README.md) · [Open Design Questions](specifications/REVIEW_STATUS.md) · [Requirements CSV](specifications/REQUIREMENTS.csv) · [SHA-256 Package Digests](specifications/SHA256SUMS.txt).
-- [Download Complete Working Draft (.md)](https://denzilgreenwood.github.io/aiaes/downloads/aiaes-0.3-working-draft.md) · [Repository ZIP Archive](https://github.com/DenzilGreenwood/aiaes/archive/refs/heads/main.zip).
+- [Download Complete Working Draft (.md)](https://aiauditevidencestandard.org/downloads/aiaes-0.3-working-draft.md) · [Repository ZIP Archive](https://github.com/DenzilGreenwood/aiaes/archive/refs/heads/main.zip).
 - [Regulatory Crosswalk Methodology](regulatory-mappings/MAPPING_METHODOLOGY.md) · [JSON](regulatory-mappings/CONTROL_CROSSWALK.json) · [CSV](regulatory-mappings/CONTROL_CROSSWALK.csv).
-- [GitHub Pages Setup & Maintenance](INSTALL_GITHUB_PAGES.md).
+- [Changelog](CHANGELOG.md) · [GitHub Pages Setup & Maintenance](INSTALL_GITHUB_PAGES.md).
 
 ### Participation, security & governance
 
-- [Contributing Guidelines](CONTRIBUTING.md) — review requirements by ID, propose changes, refine crosswalk mappings, and submit pull requests.
+- [Contributing Guidelines](CONTRIBUTING.md) — 6-step contribution process, Issues vs. Discussions guide, and structured amendment workflow.
 - [Security Policy](SECURITY.md) — GitHub Private Vulnerability Reporting and adversarial specification review.
 - [Governance](GOVERNANCE.md) — initial stewardship, neutrality commitments, publication gate, and future standards pathway.
 - [Code of Conduct](CODE_OF_CONDUCT.md) — participation standards.
-- [Support & Engagement Channels](SUPPORT.md) — GitHub Discussions, issue templates, and security reporting.
+- [Support & Engagement Channels](SUPPORT.md) — GitHub Discussions, all six issue templates, and direct contact.
 - [Licensing](LICENSE) — copyright, attribution, and component licensing terms.
 
 ## Regulatory and standards alignment
 
 The informative crosswalk links candidate specification capabilities to **EU AI Act, GDPR, ISO/IEC 42001, ISO/IEC 42006, ISO/IEC 23894, NIST AI RMF 1.0, and NIST OSCAL**. It distinguishes technical contributions, illustrative evidence, remaining organizational obligations, and validation status.
 
-- [Crosswalk explorer (live site)](https://denzilgreenwood.github.io/aiaes/#crosswalk) · [Governance layers (live site)](https://denzilgreenwood.github.io/aiaes/#layers)
+- [Crosswalk explorer (live site)](https://aiauditevidencestandard.org/#crosswalk) · [Governance layers (live site)](https://aiauditevidencestandard.org/#layers)
 - [Mapping methodology](regulatory-mappings/MAPPING_METHODOLOGY.md)
 - [Machine-readable JSON](regulatory-mappings/CONTROL_CROSSWALK.json) · [CSV](regulatory-mappings/CONTROL_CROSSWALK.csv)
 
@@ -128,13 +128,13 @@ These are informative candidate mappings, not demonstrated compliance or a certi
 
 ## Ways to participate
 
-- **Review requirements:** Read [`SPEC-01`](specifications/SPEC-01.md)–[`SPEC-14`](specifications/SPEC-14.md) or browse the [specification library](https://denzilgreenwood.github.io/aiaes/#specifications) and [open design questions](specifications/REVIEW_STATUS.md).
-- **Propose changes through GitHub:** Open a [Specification Feedback issue](https://github.com/DenzilGreenwood/aiaes/issues/new?template=spec-feedback.yml) referencing a specific requirement ID (e.g., `AIAES-S01-R001`) or open a pull request per [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Discuss technical design questions:** Join [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions) for open architectural, threat-model, and audit-methodology conversations.
-- **Contribute independent implementations:** Prototype applicable modules in any language or infrastructure stack in separate implementation repositories and share interoperability feedback.
-- **Participate in conformance testing:** Review [SPEC-14](specifications/SPEC-14.md) and propose positive/negative test vectors and profile validation criteria.
-- **Download the complete specification draft:** Fetch the [compiled Markdown draft](https://denzilgreenwood.github.io/aiaes/downloads/aiaes-0.3-working-draft.md), [REQUIREMENTS.csv](specifications/REQUIREMENTS.csv), or [SHA256SUMS.txt](specifications/SHA256SUMS.txt).
-- **Report security issues privately:** Use [GitHub Private Vulnerability Reporting](https://github.com/DenzilGreenwood/aiaes/security/advisories/new) (see [SECURITY.md](SECURITY.md)).
+AIAES follows a transparent contribution lifecycle: **Community feedback → Open discussion → Formal issue or amendment proposal → Technical and community review → Proposed revision via pull request → Recorded decision and versioned draft** (see [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md)).
+
+- **Join the discussion:** Open conversations on scope, auditor workflows, standards overlap, and research in [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions).
+- **Review the specifications:** Read [`SPEC-01`](specifications/SPEC-01.md)–[`SPEC-14`](specifications/SPEC-14.md) or browse the [public specification library](https://aiauditevidencestandard.org/#specifications) and [open design questions](specifications/REVIEW_STATUS.md).
+- **Propose a change:** Submit a [Specification Amendment](https://github.com/DenzilGreenwood/aiaes/issues/new?template=specification-amendment.yml), [Missing Requirement](https://github.com/DenzilGreenwood/aiaes/issues/new?template=missing-requirement.yml), [Technical Concern](https://github.com/DenzilGreenwood/aiaes/issues/new?template=technical-concern.yml), [Regulatory Mapping Correction](https://github.com/DenzilGreenwood/aiaes/issues/new?template=regulatory-mapping.yml), or [Documentation Correction](https://github.com/DenzilGreenwood/aiaes/issues/new?template=documentation-correction.yml) issue.
+- **Contribute to independent validation:** Propose test vectors via [Conformance Proposal](https://github.com/DenzilGreenwood/aiaes/issues/new?template=conformance-proposal.yml), prototype independent implementations in separate repositories, or download the [complete working draft](https://aiauditevidencestandard.org/downloads/aiaes-0.3-working-draft.md).
+- **Contact the founding author:** Email **contact@aiauditevidencestandard.org** for direct stewardship inquiries, or use [GitHub Private Vulnerability Reporting](https://github.com/DenzilGreenwood/aiaes/security/advisories/new) for confidential security concerns (see [SECURITY.md](SECURITY.md)).
 
 ## Authorship, copyright, and licensing
 

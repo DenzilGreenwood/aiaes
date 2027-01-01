@@ -1,0 +1,40 @@
+name: Conformance Proposal
+description: Suggest positive/negative test vectors, capability profiles, or independent verification criteria.
+title: "[Conformance]: "
+labels: ["conformance", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose conformance test vectors, negative test cases, modular capability profile rules, or cross-language interoperability criteria under `SPEC-14` and related modules.
+  - type: dropdown
+    id: proposal_type
+    attributes:
+      label: Conformance proposal type
+      options:
+        - Positive test vector
+        - Negative / adversarial test case
+        - Modular capability profile definition
+        - Cross-language interoperability harness or reporting format
+        - Audit / verification methodology criterion
+    validations:
+      required: true
+  - type: input
+    id: spec_refs
+    attributes:
+      label: Target specification(s) and requirement ID(s)
+      placeholder: "e.g., SPEC-01, SPEC-14, AIAES-S01-R001"
+    validations:
+      required: true
+  - type: textarea
+    id: test_spec
+    attributes:
+      label: Test scenario, inputs, and expected outcome
+      description: Describe the exact input conditions, expected pass/fail behavior, and what implementation flaw this check catches.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Scope & claim boundaries (optional)
+      description: Clarify what passing this check demonstrates and what it does NOT prove (e.g., integrity vs. completeness).

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
 Builds docs/specifications/spec-01.html .. spec-14.html,
 docs/specifications/review-status.html, and docs/downloads/aiaes-0.3-working-draft.md
@@ -204,7 +204,7 @@ $footerHtml = @'
 for ($idx = 0; $idx -lt $specs.Count; $idx++) {
     $s = $specs[$idx]
     $ghMdUrl = "https://github.com/DenzilGreenwood/aiaes/blob/main/specifications/$($s.Id).md"
-    $issueUrl = "https://github.com/DenzilGreenwood/aiaes/issues/new?template=spec-feedback.yml&title=$(UrlEnc("[Spec]: $($s.Id) - "))"
+    $issueUrl = "https://github.com/DenzilGreenwood/aiaes/issues/new?template=specification-amendment.yml&title=$(UrlEnc("[Amendment]: $($s.Id) - "))"
 
     # Maturity breakdown for this spec
     $statusGroups = @($s.Reqs | Group-Object Status)
@@ -248,7 +248,7 @@ for ($idx = 0; $idx -lt $specs.Count; $idx++) {
         $r = $_
         $sCls = Status-Class $r.Status
         $searchHay = ("$($r.Id) $($r.Status) $($r.Text)").ToLowerInvariant()
-        $critIssue = "https://github.com/DenzilGreenwood/aiaes/issues/new?template=spec-feedback.yml&title=$(UrlEnc("[Spec]: $($r.Id) - "))"
+        $critIssue = "https://github.com/DenzilGreenwood/aiaes/issues/new?template=specification-amendment.yml&title=$(UrlEnc("[Amendment]: $($r.Id) - "))"
         @"
 <article id="$($r.Id)" class="req-card" data-status="$(Enc $r.Status)" data-search="$(Enc $searchHay)"><div class="req-head"><a class="req-id" href="#$($r.Id)" title="Permalink to $($r.Id)">$($r.Id)</a><span class="status-pill $sCls">$(Enc $r.Status)</span></div><p class="req-text">$(Enc $r.Text)</p><div class="req-foot"><span>Validation: $(Enc $r.Validation).</span><a class="req-link" href="$critIssue" target="_blank" rel="noopener noreferrer">Propose change or comment &#8599;</a></div></article>
 "@
@@ -274,7 +274,7 @@ for ($idx = 0; $idx -lt $specs.Count; $idx++) {
             "<tr><td><strong>$(Enc $_.framework)</strong><br><span class=`"muted-note`">$(Enc $_.version)</span></td><td>$(Enc $_.reference)</td><td>$(Enc $_.relationship)</td><td><a class=`"source-link`" href=`"$(Enc $_.source_url)`" target=`"_blank`" rel=`"noopener noreferrer`">$(Enc $_.source_label) &#8599;</a></td></tr>"
         }) -join ''
         $crosswalkHtml = @"
-<section class="section white" id="crosswalk-links"><div class="wrap"><div class="eyebrow">Regulatory &amp; standards context</div><h2>Informative crosswalk references</h2><p class="section-lead">External frameworks that reference $($s.Id) in the informative crosswalk. These describe potential technical contributions, not compliance or certification claims.</p><div class="table-wrap"><table class="spec-table"><thead><tr><th scope="col">Framework</th><th scope="col">Reference</th><th scope="col">Proposed relationship</th><th scope="col">Official source</th></tr></thead><tbody>$mRows</tbody></table></div><div class="resource-bar"><a class="resource-link" href="../index.html#crosswalk">Explore full interactive crosswalk &rarr;</a><a class="resource-link" href="https://github.com/DenzilGreenwood/aiaes/issues/new?template=crosswalk-update.yml" target="_blank" rel="noopener noreferrer">Propose crosswalk refinement &#8599;</a></div></div></section>
+<section class="section white" id="crosswalk-links"><div class="wrap"><div class="eyebrow">Regulatory &amp; standards context</div><h2>Informative crosswalk references</h2><p class="section-lead">External frameworks that reference $($s.Id) in the informative crosswalk. These describe potential technical contributions, not compliance or certification claims.</p><div class="table-wrap"><table class="spec-table"><thead><tr><th scope="col">Framework</th><th scope="col">Reference</th><th scope="col">Proposed relationship</th><th scope="col">Official source</th></tr></thead><tbody>$mRows</tbody></table></div><div class="resource-bar"><a class="resource-link" href="../index.html#crosswalk">Explore full interactive crosswalk &rarr;</a><a class="resource-link" href="https://github.com/DenzilGreenwood/aiaes/issues/new?template=regulatory-mapping.yml" target="_blank" rel="noopener noreferrer">Propose crosswalk refinement &#8599;</a></div></div></section>
 "@
     } else {
         $crosswalkHtml = ''
@@ -292,7 +292,7 @@ for ($idx = 0; $idx -lt $specs.Count; $idx++) {
 
     $pageHtml = @"
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="$($s.Id) — $(Enc $s.Title). AIAES 0.3 working draft candidate specification ($($s.Reqs.Count) criteria)."><link rel="icon" href="../favicon.ico" sizes="any"><link rel="shortcut icon" href="../favicon.ico"><link rel="canonical" href="https://denzilgreenwood.github.io/aiaes/specifications/$($s.Slug).html"><link rel="stylesheet" href="../assets/spec-page.css"><title>$($s.Id) — $(Enc $s.Title) · AIAES</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="$($s.Id) — $(Enc $s.Title). AIAES 0.3 working draft candidate specification ($($s.Reqs.Count) criteria)."><link rel="icon" href="../favicon.ico" sizes="any"><link rel="shortcut icon" href="../favicon.ico"><link rel="canonical" href="https://aiauditevidencestandard.org/specifications/$($s.Slug).html"><link rel="stylesheet" href="../assets/spec-page.css"><title>$($s.Id) — $(Enc $s.Title) · AIAES</title></head>
 <body id="top">
 $(Render-Header 'specs')
 <main id="main">
@@ -330,7 +330,7 @@ $gateItemsHtml = ($releaseGate | ForEach-Object { "<li>$(Enc $_)</li>" }) -join 
 
 $reviewHtml = @"
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="AIAES 0.3 working draft — Open design and validation questions and release gate across SPEC-01 through SPEC-14."><link rel="icon" href="../favicon.ico" sizes="any"><link rel="shortcut icon" href="../favicon.ico"><link rel="canonical" href="https://denzilgreenwood.github.io/aiaes/specifications/review-status.html"><link rel="stylesheet" href="../assets/spec-page.css"><title>Open Design &amp; Validation Questions · AIAES</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="AIAES 0.3 working draft — Open design and validation questions and release gate across SPEC-01 through SPEC-14."><link rel="icon" href="../favicon.ico" sizes="any"><link rel="shortcut icon" href="../favicon.ico"><link rel="canonical" href="https://aiauditevidencestandard.org/specifications/review-status.html"><link rel="stylesheet" href="../assets/spec-page.css"><title>Open Design &amp; Validation Questions · AIAES</title></head>
 <body id="top">
 $(Render-Header 'specs')
 <main id="main">
@@ -357,7 +357,7 @@ $bundleParts = @(
     "> **Originating author and initial steward:** Denzil James Greenwood  ",
     "> **Copyright:** © 2026 Denzil James Greenwood  ",
     "> **Source of truth:** <https://github.com/DenzilGreenwood/aiaes/tree/main/specifications>  ",
-    "> **Online specification library:** <https://denzilgreenwood.github.io/aiaes/>  ",
+    "> **Online specification library:** <https://aiauditevidencestandard.org/>  ",
     "> **Licensing:** See <https://github.com/DenzilGreenwood/aiaes/blob/main/LICENSE> (specification texts subject to publication clearance; no certification or standards-body endorsement is represented).",
     "",
     "---",

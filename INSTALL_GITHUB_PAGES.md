@@ -1,11 +1,11 @@
 # GitHub Pages Setup & Maintenance
 
-[Live site](https://denzilgreenwood.github.io/aiaes/) · [GitHub Repository](https://github.com/DenzilGreenwood/aiaes) · [README](README.md) · [Contributing](CONTRIBUTING.md)
+[Live site](https://aiauditevidencestandard.org/) · [GitHub Repository](https://github.com/DenzilGreenwood/aiaes) · [README](README.md) · [Contributing](CONTRIBUTING.md)
 
 This repository publishes the public-facing **AIAES — AI Audit Evidence Standard** working-draft site using **GitHub Pages** from the `main` branch (`/docs` directory).
 
 - **Repository:** <https://github.com/DenzilGreenwood/aiaes>
-- **Published GitHub Pages URL:** <https://denzilgreenwood.github.io/aiaes/>
+- **Published Custom Domain URL:** <https://aiauditevidencestandard.org/> (configured via [`docs/CNAME`](docs/CNAME) with HTTPS enforced)
 - **Site entry point:** [`docs/index.html`](docs/index.html) (with [`docs/favicon.ico`](docs/favicon.ico), [`docs/assets/spec-page.css`](docs/assets/spec-page.css), [`docs/specifications/`](docs/specifications/spec-01.html), [`docs/downloads/aiaes-0.3-working-draft.md`](docs/downloads/aiaes-0.3-working-draft.md), and [`docs/.nojekyll`](docs/.nojekyll))
 
 ## Local preview

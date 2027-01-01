@@ -1,17 +1,17 @@
-name: Regulatory & Standards Crosswalk Update
-description: Suggest a new mapping, correction, or refinement to the informative regulatory crosswalk.
-title: "[Crosswalk]: "
-labels: ["crosswalk", "triage"]
+name: Regulatory Mapping Correction
+description: Improve, correct, or expand the informative regulatory and standards crosswalk.
+title: "[Regulatory Mapping]: "
+labels: ["crosswalk", "regulatory-alignment", "triage"]
 body:
   - type: markdown
     attributes:
       value: |
         Please review [`regulatory-mappings/MAPPING_METHODOLOGY.md`](https://github.com/DenzilGreenwood/aiaes/blob/main/regulatory-mappings/MAPPING_METHODOLOGY.md) before submitting.
-        **Important:** Do not paste copyrighted or paywalled standards text (such as full ISO/IEC clauses). Reference public overviews and official URLs only.
+        **Copyright reminder:** Do not paste paywalled or licensed standards text (such as full ISO/IEC clause text). Reference official public URLs and topic-level overviews only.
   - type: input
     id: framework
     attributes:
-      label: Framework or regulation
+      label: Framework, standard, or regulation
       placeholder: "e.g., EU AI Act, GDPR, ISO/IEC 42001, NIST AI RMF 1.0, NIST OSCAL, or new framework"
     validations:
       required: true
@@ -44,7 +44,7 @@ body:
   - type: textarea
     id: details
     attributes:
-      label: Proposed contribution, illustrative evidence, and remaining responsibilities
-      description: Include relevant SPEC IDs (SPEC-01 to SPEC-14), what AIAES evidence could contribute, and what remains outside technical scope.
+      label: Proposed contribution, illustrative evidence, and remaining obligations
+      description: Include relevant SPEC IDs (SPEC-01–SPEC-14), what AIAES evidence can support, and what remains outside technical scope.
     validations:
       required: true

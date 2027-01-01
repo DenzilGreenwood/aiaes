@@ -1,0 +1,24 @@
+name: Documentation Correction
+description: Correct wording, terminology, broken links, accessibility, or website display issues.
+title: "[Docs]: "
+labels: ["documentation", "triage"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page URL or file path
+      placeholder: "e.g., https://aiauditevidencestandard.org/specifications/spec-01.html or README.md"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs correction?
+      description: Describe the typo, terminology inconsistency, broken link, or accessibility/UI issue.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction (optional)
+      description: Provide improved wording or fix details.

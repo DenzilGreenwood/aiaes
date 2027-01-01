@@ -33,6 +33,7 @@ jobs:
           # 1. Verify required core and GitHub Pages files
           required_files = [
               "docs/index.html",
+              "docs/CNAME",
               "docs/favicon.ico",
               "docs/.nojekyll",
               "docs/assets/aiaes-positioning.svg",
@@ -43,11 +44,21 @@ jobs:
               "specifications/REVIEW_STATUS.md",
               "specifications/REQUIREMENTS.csv",
               "specifications/SHA256SUMS.txt",
+              ".github/ISSUE_TEMPLATE/config.yml",
+              ".github/ISSUE_TEMPLATE/specification-amendment.yml",
+              ".github/ISSUE_TEMPLATE/missing-requirement.yml",
+              ".github/ISSUE_TEMPLATE/technical-concern.yml",
+              ".github/ISSUE_TEMPLATE/regulatory-mapping.yml",
+              ".github/ISSUE_TEMPLATE/conformance-proposal.yml",
+              ".github/ISSUE_TEMPLATE/documentation-correction.yml",
+              ".github/PULL_REQUEST_TEMPLATE.md",
               "README.md",
+              "CHANGELOG.md",
               "SECURITY.md",
               "CONTRIBUTING.md",
               "CODE_OF_CONDUCT.md",
               "GOVERNANCE.md",
+              "SUPPORT.md",
               "LICENSE",
           ]
           for i in range(1, 15):

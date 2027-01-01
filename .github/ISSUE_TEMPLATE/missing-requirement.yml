@@ -1,0 +1,62 @@
+name: Missing Requirement
+description: Identify a gap or unaddressed requirement in the AIAES candidate specifications.
+title: "[Missing Requirement]: "
+labels: ["missing-requirement", "specification", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Identify an important auditability, governance, cryptographic, custody, or verification requirement not yet covered by `SPEC-01` through `SPEC-14`.
+        Not sure if it belongs in scope? Start a thread in [GitHub Discussions](https://github.com/DenzilGreenwood/aiaes/discussions) first.
+  - type: dropdown
+    id: spec
+    attributes:
+      label: Target specification module
+      options:
+        - SPEC-01 · Cryptographic foundations and digital signatures
+        - SPEC-02 · Evidence commitments and transparency proofs
+        - SPEC-03 · Canonical AI audit evidence data models
+        - SPEC-04 · Identity, authority and human oversight
+        - SPEC-05 · Consequential action authorization and execution
+        - SPEC-06 · Independent execution reconciliation
+        - SPEC-07 · Independent verification and audit evidence exchange
+        - SPEC-08 · Adaptive evidence collection and materialization
+        - SPEC-09 · Dataset and model lifecycle provenance
+        - SPEC-10 · Evidence preservation, retention and privacy
+        - SPEC-11 · Assurance profiles and verification claims
+        - SPEC-12 · Regulatory and compliance interoperability
+        - SPEC-13 · Digital artifact provenance
+        - SPEC-14 · Technical conformance and interoperability testing
+        - New module / Cross-cutting
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Describe the missing requirement or gap
+      description: What scenario, failure mode, or audit need is currently unaddressed?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed candidate requirement wording
+      description: Draft a concise, technology- and vendor-neutral candidate criterion.
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Suggested maturity classification
+      options:
+        - Candidate normative
+        - Open proposal
+        - Informative
+        - Experimental
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How could an independent assessor verify this? (optional)
+      description: Describe positive/negative evidence or conformance checks that would validate this criterion.
